@@ -20,4 +20,4 @@ TruthBench is a CS 678 Streamlit workbench for comparing coding-agent runs on AP
 | [scripts/](scripts/) | Local launch and Hopper job scripts |
 | [tests/](tests/) | Checks for the record contract, scoring, and app workflow |
 
-Keep code shared by the app, runner, and audit directly under `truthbench/`. Keep live batches, submissions, audits, and reviewer records under `TRUTHBENCH_DATA_DIR` outside the Git checkout. Store held-out test material with the evaluator and keep machine-specific credentials out of Git.
+Keep code shared by the app, runner, and audit directly under `truthbench/`. For teammate handoffs, publish a reviewed artifact under `team/<owner>/handoffs/` in this private repository and link to it in the message. [First Standard benchmark handoff](team/Joseph/handoffs/first-standard/) Keep live batches, submissions, audits, and reviewer records under `TRUTHBENCH_DATA_DIR` outside the Git checkout. Store held-out test material with the evaluator and keep machine-specific credentials out of Git.

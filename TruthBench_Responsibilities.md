@@ -16,7 +16,7 @@ This guide assigns work from the [design document](TruthBench_Design.md). The st
 
 ## Interface decisions for the pilot
 
-Use one Docker-capable team machine for Streamlit, the background worker, and the evaluator. Joseph connects it to Qwen on Hopper over SSH. Mann demos from that machine and keeps a saved snapshot for replay. Use `TRUTHBENCH_DATA_DIR` to point to a local directory outside the checkout. The repository holds code, docs, and synthetic examples. Share sanitized snapshots and exports in an access-controlled team location. [Hopper GPU jobs](https://wiki.orc.gmu.edu/mkdocs/Running_GPU_Jobs/) · [Hopper SSH access](https://wiki.orc.gmu.edu/mkdocs/LLM_Inference_on_Hopper/)
+Use one Docker-capable team machine for Streamlit, the background worker, and the evaluator. Joseph connects it to Qwen on Hopper over SSH. Mann demos from that machine and keeps a saved snapshot for replay. Use `TRUTHBENCH_DATA_DIR` to point to a local directory outside the checkout. The repository holds code, docs, synthetic examples, and reviewed teammate handoffs. Publish sanitized snapshots and exports under `team/<owner>/handoffs/` in the private repository. [Hopper GPU jobs](https://wiki.orc.gmu.edu/mkdocs/Running_GPU_Jobs/) · [Hopper SSH access](https://wiki.orc.gmu.edu/mkdocs/LLM_Inference_on_Hopper/)
 
 ### Records and owners
 
@@ -121,7 +121,7 @@ Start with two synthetic runs. Use one completed Standard benchmark run with a h
 
 ## How to post a handoff
 
-Use the relevant GitHub issue or PR, or link to the handoff there if the artifact is stored elsewhere. Include five things so the recipient can pick it up without a meeting.
+Publish shareable artifacts under `team/<owner>/handoffs/` in the private repository. Link to the GitHub file or folder in the relevant issue, PR, or team message. Include five things so the recipient can pick it up without a meeting.
 
 1. **What is ready** and which part of the app it unblocks.
 2. **Where to find it** with the PR, commit, run IDs, or access-controlled artifact link.
