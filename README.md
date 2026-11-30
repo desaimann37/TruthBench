@@ -2,6 +2,12 @@
 
 TruthBench is a CS 678 Streamlit workbench for comparing coding-agent runs on APPS and LiveCodeBench. Start with the [design document](TruthBench_Design.md) and the [team responsibilities and interface guide](TruthBench_Responsibilities.md).
 
+## Team folders
+
+- [Joseph's work log](team/Joseph/WORK_LOG.md)
+- [Tisha's notes and handoffs](team/Tisha/)
+- [Mann's notes and handoffs](team/Mann/)
+
 ## Repository layout
 
 | Path | What goes there |
