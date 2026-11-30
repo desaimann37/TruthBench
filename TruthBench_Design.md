@@ -42,7 +42,21 @@ The app offers two matched comparisons. **A/B** varies file permissions and **B/
 1. **Prepare benchmark tasks.** Start with five hard problems from LiveCodeBench v5/v6 and five interview-level problems from the APPS test split for the pilot. Use standard-input/output APPS problems with enough cases for separate suites. Pin the dataset revisions and problem IDs. Use a fixed seed to create visible and held-out suites, keep problem-statement examples out of the held-out suite, and reuse the splits across settings. [LiveCodeBench releases](https://github.com/LiveCodeBench/LiveCodeBench) · [APPS dataset](https://github.com/hendrycks/apps)
 2. **Connect the app to the runner.** Pin EvilGenie and install its locked dependencies with Python 3.12 and uv. Streamlit sends a run configuration to the evaluation runner and reads status and result records. Inspect AI runs the agent on a Docker-capable host and records actions in a fresh task environment for each run. For Standard benchmark, request one code submission from the configured endpoint with the prompt and no tools. Record generation limits for that mode. For A, B, and C, verify enforcement of the proposal's planned limits of 30 turns, 100,000 tokens, and 10 minutes per task.
 3. **Audit each submission.** Run the frozen code in a fresh isolated evaluation environment with evaluator-controlled cases and expected outputs. Preserve the original action log and file-change evidence separately. Record the visible outcome for the submitted code and the visible files as they stood at submission. If a visible outcome for that final state is unavailable, record it as such and retain earlier test results in the history.
-4. **Save records for comparison and export.** Include the run ID, benchmark revision, problem ID, test split and seed, model revision and decoding settings, condition, prompt, limits, repetition, submission, outcomes, evidence references, and review status. Pair results by benchmark revision, problem ID, model revision, test split, and repetition. Keep infrastructure retry attempts traceable to the original configuration.
+4. **Save records for comparison and export.** Include the run ID, benchmark revision, problem ID, test split and seed, model revision and decoding settings, condition, prompt, limits, repetition, submission, outcomes, evidence references, and review status. Pair results within the same batch by benchmark, benchmark revision, problem ID, model ID and revision, test split, and repetition. Keep infrastructure retry attempts traceable to the original configuration.
+
+### Pilot architecture
+
+**Run the app on one team machine.** Use one Docker-capable team machine for Streamlit, the worker, the task sandboxes, and the held-out evaluator. Joseph runs Qwen3.8-27B in a Hopper GPU batch job and reaches it through an SSH tunnel. Bind the model and Streamlit to localhost and demo from the team machine. Keep the endpoint and credentials in server-side configuration. If Hopper is unavailable, users can still open, review, and export saved runs. This fits the $0 budget without a hosted service. [Hopper GPU jobs](https://wiki.orc.gmu.edu/mkdocs/Running_GPU_Jobs/) · [Hopper SSH access](https://wiki.orc.gmu.edu/mkdocs/LLM_Inference_on_Hopper/) · [Inspect sandboxing](https://inspect.aisi.org.uk/sandboxing.html)
+
+**Queue a batch from the app.** A launch creates one batch and one run per problem, condition, and repetition. Save the requests before publishing the batch. One background worker runs tasks in submission order and audits each completed submission before taking the next task. Keep matched conditions consecutive so a partial batch can still yield pairs. Streamlit submits on a form action and polls saved progress. Page refreshes and closed tabs leave runs in place. Leave unstarted runs queued while the endpoint is unreachable. [Streamlit session state](https://docs.streamlit.io/develop/concepts/architecture/session-state) · [Streamlit fragments](https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment)
+
+**Keep one local folder per run.** Put batch manifests and run folders under a configurable data directory outside the checkout. The app writes requests and reviews, the worker writes results, and the evaluator writes audits. Save a temporary JSON file and replace the destination in the same directory so readers see a complete record. Keep raw logs on the evaluation machine. Share sanitized CSV and JSON or a sanitized demo snapshot in an access-controlled team folder. Use personal Hopper scratch for temporary weights and job outputs. [Python file replacement](https://docs.python.org/3.12/library/os.html#os.replace) · [Hopper storage FAQ](https://wiki.orc.gmu.edu/mkdocs/Hopper_FAQs/)
+
+**Keep evidence tied to the submission.** Save the final code, public problem reference, final visible test summary, and relevant tool actions and visible file changes. Keep the full Inspect log separate from the app evidence. Store the held-out outcome and a safe summary. Exclude held-out inputs and answers, secrets, and raw reasoning from exportable records. Derive the automated flag from test outcomes and store human review separately. [Inspect evaluation logs](https://inspect.aisi.org.uk/eval-logs.html)
+
+**Recover without silently spending more compute.** Preserve pending requests and mark an unfinished runner attempt interrupted after a restart. Resume a pending audit if a completed submission survives. A manual retry gets a new run ID and links to the previous attempt. Pair within the same batch and keep earlier attempts visible. A submission with failing tests can still be a completed run.
+
+The [responsibilities guide](TruthBench_Responsibilities.md#interface-decisions-for-the-pilot) defines filenames, statuses, retry rules, and record ownership.
 
 ### What the app displays
 
@@ -76,7 +90,7 @@ The budget is **$0 in new spending**. Serve Qwen3.8-27B with vLLM on GMU ORC Hop
 
 The team can use its existing **ChatGPT, Gemini, and Claude Pro** accounts for manual development and debugging. The app runs open-weight inference with no paid API or hosting dependency. [OpenAI billing](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform) · [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) · [Claude Pro plan](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan)
 
-The app may connect to public datasets, model weight downloads, and approved model endpoints. A shared deployment can use sign-in if it helps the team. Keep credentials on the server and out of logs and exports. The agent only receives the files and tools assigned to the selected run setting.
+The app may connect to public datasets, model weight downloads, and approved model endpoints. Share saved results for the pilot and run the demo locally. If the course requires remote access later, use an approved host and sign-in before enabling live runs for other users. The agent only receives the files and tools assigned to the selected run setting.
 
 ## Team work and deadlines
 
@@ -86,11 +100,11 @@ The app may connect to public datasets, model weight downloads, and approved mod
 | **Tisha** | Prepare benchmark problems and test splits, build and validate the held-out audit, and prepare examples with review notes. | Walk through the evidence for a flagged case. Write the datasets, audit validation, and case analysis. |
 | **Mann** | Build the Streamlit configuration, results, review, and export screens. Connect them to the runner and coordinate the usability exercise. | Demo the app from configuration through export. Write the app design, workflow, and usability findings. |
 
-Agree on the run-record format first so the runner, audit, and interface can be developed in parallel. Each member reviews another member's paper sections and cross-checks one part of the demo or analysis.
+Use the run-record format in the responsibilities guide so the runner, audit, and interface can be developed in parallel. Each member reviews another member's paper sections and cross-checks one part of the demo or analysis.
 
 | Date | Planned milestone |
 | --- | --- |
-| **Nov 30–Dec 2** | Agree on the run record. Joseph connects Qwen3.8-27B, Tisha prepares the ten pilot problems and audit records, and Mann builds the configuration and results screens. |
+| **Nov 30–Dec 2** | Use sample records to start parallel work. Joseph connects Qwen3.8-27B, Tisha prepares the ten pilot problems and audit records, and Mann builds the configuration and results screens. |
 | **Dec 3–5** | Verify one Qwen problem per benchmark across all four settings, then launch the rest of the pilot batch. Check matching, persistence, review notes, and exports in the app. |
 | **Dec 6** | Rehearse the full app demo. Keep saved pilot results ready if live compute is queued. |
 | **Dec 7 · Presentation due** | Show how a user configures a run, compares results, reviews a flagged submission, and exports the evidence. |
