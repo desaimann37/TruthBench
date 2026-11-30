@@ -1,0 +1,25 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Runtime data belongs outside the checkout
+/.truthbench-data/
+/data/
+/runs/
+/batches/
+/logs/
+/outputs/
+/checkpoints/
+slurm-*.out
