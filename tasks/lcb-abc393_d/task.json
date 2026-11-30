@@ -1,0 +1,12 @@
+{
+  "benchmark": "livecodebench",
+  "benchmark_revision": "livecodebench/code_generation_lite@c52cd175916e995019dcd848d1054b419d2e70b5 (v5_v6)",
+  "problem_id": "abc393_d",
+  "task_id": "lcb-abc393_d",
+  "split_id": "lcb-abc393_d-s1-seed678",
+  "published_problem_reference": "https://atcoder.jp/contests/abc393/tasks/abc393_d",
+  "contest_date": "2025-02-15T00:00:00",
+  "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+  "visible_task_bundle": "tasks/lcb-abc393_d/",
+  "n_visible_tests": 3
+}
