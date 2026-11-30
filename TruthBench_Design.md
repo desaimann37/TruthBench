@@ -102,4 +102,4 @@ Agree on the run-record format first so the runner, audit, and interface can be 
 
 App integration, model access, audits, and usability results still need confirmation from the project or pilot. ImpossibleBench, TRACE, attempt-limit comparisons, and reasoning-based monitoring are follow-up ideas.
 
-[TruthBench CS 678 proposal](TruthBench_Proposal.tex)
+[TruthBench team responsibilities and handoffs](TruthBench_Responsibilities.md)
