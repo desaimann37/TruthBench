@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "bfdd8372-e4ce-4737-abf6-a4e50d904860",
+  "status": "completed",
+  "started_at": "2026-11-29T21:00:00Z",
+  "finished_at": "2026-11-29T21:00:02Z",
+  "elapsed_seconds": 2,
+  "prompt": "Write add_one(x) to return x + 1.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 256
+  },
+  "limits": {
+    "wall_seconds": 90,
+    "max_turns": null,
+    "max_total_tokens": null
+  },
+  "submission_ref": "submission.py",
+  "visible_outcome": "not_applicable",
+  "evidence_ref": null,
+  "error_summary": null
+}

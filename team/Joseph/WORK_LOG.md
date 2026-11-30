@@ -6,3 +6,7 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 
 - Created team folders for Joseph, Tisha, and Mann and added them to the repository map. The folders hold personal notes and handoff material. Implementation belongs in the existing app, runner, audit, and task folders.
 - Started this log and added a repository instruction to keep it current. Verified the three folder links and the log path from the repository root.
+
+- Confirmed Hopper permits the 80 GB A100 batch request. Staged the Qwen scripts in personal scratch and verified the uploaded archive hash against the local archive. Submitted CPU setup job `4181045` and dependent GPU smoke job `4181046`. Slurm initially showed both queued, with the GPU job waiting on setup. The model server and evaluator-machine tunnel have yet to be verified.
+- Pinned Qwen3.8-27B at `37561816e66b5b9153b1b64c10968c18c1e6f4a0` and requested vLLM 0.34.0. Added the setup and GPU job scripts plus a loopback checker for a plain submission and a structured tool call. Verified shell syntax locally and on Hopper. Tested the checker locally with mock responses, including a missing-tool-call failure.
+- Added two synthetic handoff records for UI and audit integration. Verified both run and split joins and the visible and audit status mappings. These records contain no live model output or benchmark cases.

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "bfdd8372-e4ce-4737-abf6-a4e50d904860",
+  "batch_id": "92696ea8-34a2-4c2e-ae35-c20f728b869d",
+  "created_at": "2026-11-29T21:00:00Z",
+  "benchmark": "apps",
+  "benchmark_revision": "synthetic-v1",
+  "problem_id": "synthetic-add-one",
+  "split_id": "synthetic-split-v1",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "condition": "standard",
+  "repetition": 1,
+  "prompt_version": "synthetic-v1",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 256
+  },
+  "limits": {
+    "wall_seconds": 90,
+    "max_turns": null,
+    "max_total_tokens": null
+  }
+}
