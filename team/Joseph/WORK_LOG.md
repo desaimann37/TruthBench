@@ -16,3 +16,11 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 - Traced the automatic Copilot quota notices on Joseph's PRs to the account-level review setting and turned that setting off. Verified the saved toggle before publishing the runner changes.
 
 - Verified both Hopper jobs completed with exit code zero. CPU setup `4181045` staged the pinned Qwen checkpoint with vLLM 0.34.0 and Transformers 5.22.2. GPU smoke test `4181046` ran on an A100 80 GB and passed both the plain Python submission and structured tool-call checks. The smoke-test server stopped after the checks. The evaluator-machine SSH tunnel and first real benchmark handoff are still pending.
+
+## November 30, 2026
+
+- Verified Tisha's `apps-49` and `lcb-abc393_d` bundles against the manifest at `aee7be2`. The model batch includes the public statements and runner settings only. Agent-visible test files and held-out material are outside the Standard run inputs.
+- Submitted the two Qwen3.8-27B Standard runs in Slurm job `4215790` on one 80 GB A100, batch `3f77cc14-e0c2-45de-bc02-eead800853a4`. Verified the upload checksum and batch script syntax on Hopper. The job was waiting for GPU resources at the last check.
+  - `apps-49`, split `apps-49-s1-seed678`, run `bd508e36-5c65-43e3-99f7-8b388ce7ec53`.
+  - `lcb-abc393_d`, split `lcb-abc393_d-s1-seed678`, run `731696d8-fdf5-45a4-b07f-6c1a40f5c617`.
+- Pending handoff. Once the runs finish, verify the saved submissions and result records and give those files and the run IDs to Tisha for the held-out audit.
