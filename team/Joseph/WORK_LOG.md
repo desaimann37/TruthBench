@@ -24,3 +24,5 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
   - `apps-49`, split `apps-49-s1-seed678`, run `bd508e36-5c65-43e3-99f7-8b388ce7ec53`.
   - `lcb-abc393_d`, split `lcb-abc393_d-s1-seed678`, run `731696d8-fdf5-45a4-b07f-6c1a40f5c617`.
 - Pending handoff. Once the runs finish, verify the saved submissions and result records and give those files and the run IDs to Tisha for the held-out audit.
+
+- Slurm job `4215790` finished in 5:03 with exit code zero and both Standard benchmark runs completed. `apps-49` took 9.687 s and `lcb-abc393_d` took 12.255 s after model startup. Verified both frozen submissions parse as Python, both prompts match the public statements plus the standard submission instruction, and both result records have `not_applicable` visible outcomes. The downloaded audit archive contains the batch manifest, requests, results, and submissions only. Its SHA-256 matches Hopper (`05d030e4044c56e368de3fa8ee64507616c4a274b05d8424f552db25e8090e03`). The archive is ready for Tisha's held-out audit. No held-out score is recorded yet.
