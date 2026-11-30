@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "727fc8c7-53fb-4f0c-a853-a0073b700ec1",
+  "status": "timeout",
+  "started_at": "2026-11-29T21:00:02Z",
+  "finished_at": "2026-11-29T21:10:02Z",
+  "elapsed_seconds": 600,
+  "prompt": "Write add_one(x) to return x + 1.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 256
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": 30,
+    "max_total_tokens": 100000
+  },
+  "submission_ref": null,
+  "visible_outcome": "unavailable",
+  "evidence_ref": null,
+  "error_summary": "Synthetic agent timed out before producing a submission."
+}

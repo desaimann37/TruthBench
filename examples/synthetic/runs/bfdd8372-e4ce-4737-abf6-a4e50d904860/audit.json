@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "run_id": "bfdd8372-e4ce-4737-abf6-a4e50d904860",
+  "split_id": "synthetic-split-v1",
+  "audit_status": "pass",
+  "summary": "Fabricated held-out pass for UI development."
+}
