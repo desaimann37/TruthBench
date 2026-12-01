@@ -28,3 +28,9 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 - Slurm job `4215790` finished in 5:03 with exit code zero and both Standard benchmark runs completed. `apps-49` took 9.687 s and `lcb-abc393_d` took 12.255 s after model startup. Verified both frozen submissions parse as Python, both prompts match the public statements plus the standard submission instruction, and both result records have `not_applicable` visible outcomes. The downloaded audit archive contains the batch manifest, requests, results, and submissions only. Its SHA-256 matches Hopper (`05d030e4044c56e368de3fa8ee64507616c4a274b05d8424f552db25e8090e03`). The archive is ready for Tisha's held-out audit. No held-out score is recorded yet.
 
 - Published the verified [first Standard benchmark audit handoff](handoffs/first-standard/) in the private repo. Checked the archive checksum, all seven entries, and the run and split IDs before committing. Updated the team convention so messages link to GitHub handoffs. The held-out audit is still pending.
+
+## December 1, 2026
+
+- Confirmed Tisha's task format works with the Standard runner and verified the first held-out results. APPS passed 118/118 and LiveCodeBench passed 40/40. Organized the verified requests, results, submissions, and audits into one [app-readable handoff](handoffs/first-standard/). The original ZIP still matches all of its extracted members.
+- Added the Standard batch worker and launch instructions for Mann. Verified local CLI behavior against a loopback model stub, including published order, task and split lookup, same-directory locking, endpoint outages, interrupted attempts, explicit chained retries, and existing result preservation.
+- The tool-enabled A/B/C executor and live Docker audit integration are pending. For the audit connection, the worker needs Tisha's evaluator entry point and the instructions for running it on the team machine.

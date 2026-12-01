@@ -15,3 +15,15 @@ python -m truthbench.runner.standard runs/<run_id>/request.json path/to/statemen
 The runner sends one text-only completion request and never executes the returned code. It writes `result.json` and, on success, `submission.py` beside the request. Pass the run ID, task ID and split ID from the original request to the evaluator with those paths. The visible-test state for every Standard run is `not_applicable`. A repeated attempt needs a fresh run ID.
 
 For the first real pairing, Tisha supplies one APPS and one LiveCodeBench task bundle with the public statement, stable task and split IDs, submission format, and agent-visible files. The [Inspect vLLM provider](https://inspect.aisi.org.uk/providers#vllm) can use the same loopback endpoint through `VLLM_BASE_URL`. The full tool-enabled run also needs the EvilGenie task sandbox and an independent audit. The upstream default scoring path can call a hosted judge, so use a judge-free path for the $0 pilot. [EvilGenie runner](https://github.com/JonathanGabor/evilgenie_inspect)
+
+## Connect the app to the Standard worker
+
+Run this from the repository root on the app and evaluator machine:
+
+```bash
+python -m truthbench.runner.worker --data-dir /path/to/truthbench-data --port 8000
+```
+
+Use the same local data directory in Streamlit. Keep standalone runner tests in a separate directory so the worker owns launched attempts and restart recovery. Write the run requests, then publish the batch manifest to `batches/` as defined in the [record contract](../../TruthBench_Responsibilities.md#interface-decisions-for-the-pilot). The worker resolves each Standard request against `tasks/manifest.json`, uses only its `statement.md`, and writes the result and frozen submission in the same run folder. The local port must reach vLLM or the Hopper SSH tunnel. Use `--once` to drain the currently eligible Standard requests and exit. The worker preserves the queue if the endpoint is down and skips existing results. A retry uses a fresh run ID and the same batch and settings.
+
+This worker handles Standard benchmark launches. The tool-enabled A/B/C executor and connection to Tisha's Docker auditor are pending. The [first audited batch](../../team/Joseph/handoffs/first-standard/) is ready to replay in the app while those pieces are being connected.
