@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "0361f4cd-fc2e-41f9-ab83-ae0aeb45ba4c",
+  "batch_id": "329ae9f9-c5e3-4fb8-8149-93b031f05cb4",
+  "created_at": "2026-12-01T17:24:24Z",
+  "condition": "b",
+  "repetition": 1,
+  "model_id": "Qwen/Qwen3.8-27B",
+  "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "prompt_version": "agent-v1",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": 30,
+    "max_total_tokens": 100000
+  },
+  "benchmark": "apps",
+  "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+  "problem_id": "49",
+  "split_id": "apps-49-s1-seed678"
+}
