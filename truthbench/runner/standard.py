@@ -31,15 +31,19 @@ def write_result(path, record):
             temp_path.unlink(missing_ok=True)
 
 
-def complete(port, payload, timeout):
+def post_json(port, path, payload, timeout):
     request = urllib.request.Request(
-        f"http://127.0.0.1:{port}/v1/chat/completions",
+        f"http://127.0.0.1:{port}{path}",
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
     )
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with opener.open(request, timeout=timeout) as response:
-        return json.load(response)["choices"][0]["message"]
+        return json.load(response)
+
+
+def complete(port, payload, timeout):
+    return post_json(port, "/v1/chat/completions", payload, timeout)["choices"][0]["message"]
 
 
 def extract_submission(message):

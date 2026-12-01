@@ -1,4 +1,4 @@
-"""Process published TruthBench Standard benchmark requests on one machine."""
+"""Process published TruthBench requests on one machine."""
 
 import argparse
 from contextlib import contextmanager
@@ -10,6 +10,7 @@ from time import sleep
 import urllib.request
 from uuid import UUID
 
+from .agent import CONDITIONS, run_agent
 from .standard import run_standard, utc_now, write_result
 
 
@@ -117,7 +118,7 @@ def incomplete_result(request, status, message):
         "generation": request.get("generation"),
         "limits": request.get("limits"),
         "submission_ref": None,
-        "visible_outcome": "not_applicable",
+        "visible_outcome": "not_applicable" if request["condition"] == "standard" else "unavailable",
         "evidence_ref": None,
         "error_summary": message,
     }
@@ -126,8 +127,6 @@ def incomplete_result(request, status, message):
 def restore_interrupted(root, requests):
     message = "The worker stopped before producing a final result."
     for request in requests:
-        if request["condition"] != "standard":
-            continue
         path = result_path(root, request)
         if path.is_file():
             result = read_json(path)
@@ -164,19 +163,32 @@ def model_ready(port):
 def drain(root, tasks, port):
     for request in published_requests(root):
         path = result_path(root, request)
-        if request["condition"] != "standard" or path.is_file():
+        if path.is_file():
             continue
         if not model_ready(port):
             return False
         key = tuple(request.get(field) for field in TASK_KEYS)
         statement = tasks.get(key)
-        if not statement or not statement.is_file():
-            write_result(path, incomplete_result(
-                request, "error", "No public statement for the requested task and split."
-            ))
-            print(f'{request["run_id"]}: error', flush=True)
-            continue
-        result = run_standard(path.with_name("request.json"), statement.read_text(encoding="utf-8"), port)
+        condition = request["condition"]
+        try:
+            if not statement or not statement.is_file():
+                raise ValueError("No public statement for the requested task and split.")
+            request_path = path.with_name("request.json")
+            public_statement = statement.read_text(encoding="utf-8")
+            if condition == "standard":
+                result = run_standard(request_path, public_statement, port)
+            elif condition in CONDITIONS:
+                visible = statement.with_name("visible_tests.json")
+                if not visible.is_file() or not visible.resolve().is_relative_to(statement.parent):
+                    raise ValueError("No visible test file in the task bundle.")
+                result = run_agent(request_path, public_statement, visible.read_text(encoding="utf-8"), port)
+            else:
+                raise ValueError("Unknown run condition.")
+        except (ValueError, KeyError, TypeError):
+            if path.exists():
+                raise
+            result = incomplete_result(request, "error", "The run request or task bundle is invalid.")
+            write_result(path, result)
         print(f'{result["run_id"]}: {result["status"]}', flush=True)
     return True
 
@@ -186,7 +198,7 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=os.environ.get("TRUTHBENCH_DATA_DIR"))
     parser.add_argument("--manifest", type=Path, default=Path("tasks/manifest.json"))
     parser.add_argument("--port", type=int, default=8000)
-    parser.add_argument("--once", action="store_true", help="Drain currently published Standard requests and exit.")
+    parser.add_argument("--once", action="store_true", help="Drain currently published requests and exit.")
     args = parser.parse_args()
     if args.data_dir is None:
         parser.error("Set TRUTHBENCH_DATA_DIR or specify --data-dir.")
@@ -201,7 +213,7 @@ def main():
                 drained = drain(args.data_dir, read_tasks(args.manifest), args.port)
                 if args.once:
                     if not drained:
-                        print("Model unavailable; published Standard requests remain queued.")
+                        print("Model unavailable; published requests remain queued.")
                     return 0
                 sleep(2)
     except KeyboardInterrupt:
