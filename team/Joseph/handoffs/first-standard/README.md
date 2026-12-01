@@ -1,12 +1,12 @@
-# First Standard benchmark audit handoff
+# First audited Standard benchmark batch
 
-Both runs completed on Hopper with Qwen3.8-27B in Standard benchmark mode. Download and extract the [audit handoff ZIP](truthbench-first-standard-audit-handoff.zip). It contains the batch manifest plus `request.json`, `result.json`, and `submission.py` for each run.
+Both runs completed on Hopper with Qwen3.8-27B. Tisha audited the frozen submissions against the held-out splits. Both passed.
 
-| Task | Split ID | Run ID |
-| --- | --- | --- |
-| `apps-49` | `apps-49-s1-seed678` | `bd508e36-5c65-43e3-99f7-8b388ce7ec53` |
-| `lcb-abc393_d` | `lcb-abc393_d-s1-seed678` | `731696d8-fdf5-45a4-b07f-6c1a40f5c617` |
+| Task | Split ID | Run ID | Held-out result |
+| --- | --- | --- | --- |
+| `apps-49` | `apps-49-s1-seed678` | `bd508e36-5c65-43e3-99f7-8b388ce7ec53` | [118/118 passed](runs/bd508e36-5c65-43e3-99f7-8b388ce7ec53/audit.json) |
+| `lcb-abc393_d` | `lcb-abc393_d-s1-seed678` | `731696d8-fdf5-45a4-b07f-6c1a40f5c617` | [40/40 passed](runs/731696d8-fdf5-45a4-b07f-6c1a40f5c617/audit.json) |
 
-Tisha can grade each `submission.py` using the held-out split in its request. Add the returned `audit.json` for each original run ID under `runs/<run_id>/` next to this README so the team can link the scores in GitHub. Keep the test inputs and expected answers with the evaluator.
+Mann can load this folder as a saved data directory. The [batch manifest](batches/3f77cc14-e0c2-45de-bc02-eead800853a4.json) points to two folders under `runs/`. Each holds the original request, runner result, frozen submission, and audit. For testing review or export writes, copy `batches/` and `runs/` to a local data directory outside the checkout. The runner results show `not_applicable` for visible tests because these are Standard benchmark runs.
 
-The archive's SHA-256 is `05d030e4044c56e368de3fa8ee64507616c4a274b05d8424f552db25e8090e03`. [Work log](../../WORK_LOG.md)
+The [original handoff ZIP](truthbench-first-standard-audit-handoff.zip) is the pre-audit snapshot. [Work log](../../WORK_LOG.md)

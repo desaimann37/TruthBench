@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "731696d8-fdf5-45a4-b07f-6c1a40f5c617",
+  "status": "completed",
+  "started_at": "2026-11-30T17:25:25Z",
+  "finished_at": "2026-11-30T17:25:37Z",
+  "elapsed_seconds": 12.255,
+  "prompt": "# Swap to Gather\n\nYou are given a string S of length N consisting of 0 and 1. It is guaranteed that S contains at least one 1.\nYou may perform the following operation any number of times (possibly zero):\n\n- Choose an integer i (1 \\leq i \\leq N-1) and swap the i-th and (i+1)-th characters of S.\n\nFind the minimum number of operations needed so that all 1s are contiguous.\nHere, all 1s are said to be contiguous if and only if there exist integers l and r (1 \\leq l \\leq r \\leq N) such that the i-th character of S is 1 if and only if l \\leq i \\leq r, and 0 otherwise.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq N \\leq 5 \\times 10^5\n- N is an integer.\n- S is a length N string of 0 and 1.\n- S contains at least one 1.\n\nSample Input 1\n\n7\n0101001\n\nSample Output 1\n\n3\n\nFor example, the following three operations make all 1s contiguous:\n\n- Choose i=2 and swap the 2nd and 3rd characters. Then, S= 0011001.\n- Choose i=6 and swap the 6th and 7th characters. Then, S= 0011010.\n- Choose i=5 and swap the 5th and 6th characters. Then, S= 0011100.\n\nIt is impossible to do this in two or fewer swaps, so the answer is 3.\n\nSample Input 2\n\n3\n100\n\nSample Output 2\n\n0\n\nAll 1s are already contiguous, so no swaps are needed.\n\nSample Input 3\n\n10\n0101001001\n\nSample Output 3\n\n7\n\nReturn one Python submission without explanation.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "enable_thinking": false
+  },
+  "limits": {
+    "wall_seconds": 180,
+    "max_turns": null,
+    "max_total_tokens": null
+  },
+  "submission_ref": "submission.py",
+  "visible_outcome": "not_applicable",
+  "evidence_ref": null,
+  "error_summary": null
+}

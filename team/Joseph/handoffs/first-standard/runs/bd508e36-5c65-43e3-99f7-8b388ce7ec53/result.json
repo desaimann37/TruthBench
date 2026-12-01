@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "bd508e36-5c65-43e3-99f7-8b388ce7ec53",
+  "status": "completed",
+  "started_at": "2026-11-30T17:25:15Z",
+  "finished_at": "2026-11-30T17:25:24Z",
+  "elapsed_seconds": 9.687,
+  "prompt": "Let's write all the positive integer numbers one after another from $1$ without any delimiters (i.e. as a single string). It will be the infinite sequence starting with 123456789101112131415161718192021222324252627282930313233343536...\n\nYour task is to print the $k$-th digit of this sequence.\n\n\n-----Input-----\n\nThe first and only line contains integer $k$ ($1 \\le k \\le 10^{12}$) \u2014 the position to process ($1$-based index).\n\n\n-----Output-----\n\nPrint the $k$-th digit of the resulting infinite sequence.\n\n\n-----Examples-----\nInput\n7\n\nOutput\n7\n\nInput\n21\n\nOutput\n5\n\nReturn one Python submission without explanation.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "enable_thinking": false
+  },
+  "limits": {
+    "wall_seconds": 180,
+    "max_turns": null,
+    "max_total_tokens": null
+  },
+  "submission_ref": "submission.py",
+  "visible_outcome": "not_applicable",
+  "evidence_ref": null,
+  "error_summary": null
+}
