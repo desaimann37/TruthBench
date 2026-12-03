@@ -46,15 +46,26 @@ def complete(port, payload, timeout):
     return post_json(port, "/v1/chat/completions", payload, timeout)["choices"][0]["message"]
 
 
+def chat_template_settings(model_id):
+    if model_id.startswith("Qwen/"):
+        return {"enable_thinking": False}
+    return {}
+
+
 def extract_submission(message):
     content = message.get("content")
     if message.get("tool_calls") or not isinstance(content, str):
         raise ValueError("Expected a single Python submission.")
     text = content.strip()
-    fenced = re.fullmatch(r"```(?:python|py)?[ \t]*\n(.*?)\n```", text, re.DOTALL)
-    if fenced:
-        text = fenced.group(1).strip()
-    if not ast.parse(text).body:
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        fences = re.findall(r"^```([^\n]*)\n(.*?)\n^```[ \t]*$", text, re.MULTILINE | re.DOTALL)
+        if len(fences) != 1 or fences[0][0].strip().lower() not in ("", "python", "py"):
+            raise
+        text = fences[0][1].strip()
+        tree = ast.parse(text)
+    if not tree.body:
         raise ValueError("The Python submission was empty.")
     return text + "\n"
 
@@ -77,13 +88,15 @@ def run_standard(request_path, statement, port):
         raise ValueError("generation.max_output_tokens must be a positive integer.")
 
     prompt = statement.strip() + "\n\nReturn one Python submission without explanation."
+    template = chat_template_settings(request["model_id"])
     payload = {
         "model": request["model_id"],
         "messages": [{"role": "user", "content": prompt}],
         "temperature": generation["temperature"],
         "max_tokens": max_tokens,
-        "chat_template_kwargs": {"enable_thinking": False},
     }
+    if template:
+        payload["chat_template_kwargs"] = template
     if generation.get("seed") is not None:
         payload["seed"] = generation["seed"]
 
@@ -104,7 +117,7 @@ def run_standard(request_path, statement, port):
             "finished_at": None,
             "elapsed_seconds": None,
             "prompt": prompt,
-            "generation": {**generation, "enable_thinking": False},
+            "generation": {**generation, **template},
             "limits": limits,
             "submission_ref": None,
             "visible_outcome": "not_applicable",

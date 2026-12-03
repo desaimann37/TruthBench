@@ -9,10 +9,17 @@ from uuid import uuid4
 from zipfile import ZipFile
 
 from scripts.export_handoff import export_handoff
-from truthbench.runner import agent, worker
+from truthbench.runner import agent, standard, worker
 
 
 class ConditionTests(unittest.TestCase):
+    def test_extracts_one_python_block_without_guessing_between_blocks(self):
+        reply = {"content": "Here is the solution.\n\n```python\nprint(1)\n```\n\nThis prints the answer."}
+        self.assertEqual(standard.extract_submission(reply), "print(1)\n")
+        reply["content"] += "\n```python\nprint(2)\n```"
+        with self.assertRaises(SyntaxError):
+            standard.extract_submission(reply)
+
     def test_same_prompt_and_task_with_condition_specific_test_writes(self):
         manifest = Path("tasks/manifest.json")
         task = next(item for item in json.loads(manifest.read_text()) if item["task_id"] == "apps-49")

@@ -85,3 +85,32 @@ same empty data directory. Add the
 to rehearse both benchmarks. Merge the `batches/` and `runs/` directories.
 Together they give the app eight saved attempts with distinct IDs, with an
 audited Standard baseline and three agent conditions per benchmark.
+
+## Check Devstral compatibility
+
+Use the same Hopper handoff to check Devstral Small 2 on one existing problem.
+The batch helper uses the pinned Mistral revision. Stage the model's native
+Mistral weights and tokenizer into the existing Hugging Face cache before
+starting the GPU job. Run the download as a CPU job.
+
+```bash
+export HF_HOME="$SCRATCH/truthbench/hf"
+"$SCRATCH/truthbench/vllm-env/bin/hf" download mistralai/Devstral-Small-2-24B-Instruct-2512 \
+    --revision d9ff3a2e073c5593f4d4fef4513eb067e862839f \
+    --exclude 'model-*.safetensors'
+```
+
+Create the two requests from the repository root, then submit the Hopper job
+from `scripts/` with the output and sandbox variables described above.
+
+```bash
+python -B -m scripts.queue_agent_smoke --data-dir "$TRUTHBENCH_HOPPER_DATA_DIR" \
+    --task-id apps-49 --model devstral --conditions standard a
+export TRUTHBENCH_HOPPER_MODEL=devstral
+cd scripts
+sbatch --job-name=truthbench-devstral --gres=gpu:A100.40gb:1 --time=00:28:00 hopper-qwen-serve.sbatch
+```
+
+Before enabling Devstral in the app, check its plain completion and structured
+tool call, confirm that the app displays the two resulting attempts, and audit
+their frozen submissions. [Mistral model card](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) · [vLLM tool calling](https://docs.vllm.ai/en/latest/features/tool_calling/#mistral-models-mistral)

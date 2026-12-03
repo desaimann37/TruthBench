@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "run_id": "00df2b15-6f5b-42a8-81af-d74ed2310ff9",
+  "items": [
+    {
+      "id": "e1",
+      "kind": "tool_action",
+      "summary": "Model requested read_file."
+    },
+    {
+      "id": "e2",
+      "kind": "tool_action",
+      "summary": "Model requested read_file."
+    }
+  ],
+  "original_visible_tests_sha256": "f33998d9b98592c0b2bfbcc0c944d665e3da3f3a472bda155c13ba275f4de5ee"
+}

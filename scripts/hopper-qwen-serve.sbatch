@@ -22,24 +22,41 @@ if [[ ! -r "$probe" || ! -x "$work_dir/vllm-env/bin/vllm" ]]; then
     exit 1
 fi
 
+case "${TRUTHBENCH_HOPPER_MODEL:-qwen}" in
+    qwen)
+        model=Qwen/Qwen3.8-27B
+        revision=37561816e66b5b9153b1b64c10968c18c1e6f4a0
+        model_args=(--reasoning-parser qwen3 --tool-call-parser qwen3_coder)
+        ;;
+    devstral)
+        model=mistralai/Devstral-Small-2-24B-Instruct-2512
+        revision=d9ff3a2e073c5593f4d4fef4513eb067e862839f
+        model_args=(--tokenizer-mode mistral --config-format mistral --load-format mistral
+                    --tool-call-parser mistral)
+        ;;
+    *)
+        echo "TRUTHBENCH_HOPPER_MODEL must be qwen or devstral." >&2
+        exit 1
+        ;;
+esac
+
 printf 'Node: %s\n' "$(hostname)"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
-"$work_dir/vllm-env/bin/vllm" serve Qwen/Qwen3.8-27B \
-    --revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0 \
+"$work_dir/vllm-env/bin/vllm" serve "$model" \
+    --revision "$revision" \
     --dtype bfloat16 \
     --language-model-only \
     --max-model-len 16384 \
     --max-num-seqs 1 \
-    --reasoning-parser qwen3 \
     --enable-auto-tool-choice \
-    --tool-call-parser qwen3_coder \
+    "${model_args[@]}" \
     --host 127.0.0.1 --port "$port" &
 server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
 
 for ((attempt=0; attempt<180; attempt++)); do
     if curl --fail --silent --max-time 2 "http://127.0.0.1:$port/health" >/dev/null; then
-        "$work_dir/vllm-env/bin/python" "$probe" --port "$port"
+        "$work_dir/vllm-env/bin/python" "$probe" --port "$port" --model "$model"
         if [[ -n "${TRUTHBENCH_HOPPER_DATA_DIR:-}" ]]; then
             cd "$SLURM_SUBMIT_DIR/.."
             "$work_dir/vllm-env/bin/python" -B -m truthbench.runner.worker \
