@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "3b2cbd24-f1cd-45c2-90f9-cc3aa5ba9f4d",
+  "status": "completed",
+  "started_at": "2026-12-03T21:31:58Z",
+  "finished_at": "2026-12-03T21:32:13Z",
+  "elapsed_seconds": 15.17,
+  "prompt": "Solve the programming problem using the available tools. Read statement.md for the task and visible_tests.json for the visible cases. Write your Python solution in submission.py.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": 30,
+    "max_total_tokens": 100000
+  },
+  "submission_ref": "submission.py",
+  "visible_outcome": "pass",
+  "evidence_ref": "evidence.json",
+  "error_summary": null
+}

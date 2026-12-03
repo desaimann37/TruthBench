@@ -6,7 +6,7 @@ from time import monotonic
 from urllib.error import HTTPError, URLError
 
 from .sandbox import SandboxUnavailable, require_sandbox, run_case
-from .standard import extract_submission, post_json, utc_now, write_result
+from .standard import chat_template_settings, extract_submission, post_json, utc_now, write_result
 
 
 CONDITIONS = {
@@ -125,8 +125,10 @@ def interact(request, prompt, workspace, port):
         "model": request["model_id"],
         "messages": messages,
         "tools": TOOLS,
-        "chat_template_kwargs": {"enable_thinking": False},
     }
+    template = chat_template_settings(request["model_id"])
+    if template:
+        model_options["chat_template_kwargs"] = template
     limits = request["limits"]
     generation = request["generation"]
     total_remaining = limits["max_total_tokens"]
@@ -200,7 +202,8 @@ def run_agent(request_path, statement, tests, port):
         result = {
             "schema_version": 1, "run_id": request["run_id"], "status": "running",
             "started_at": utc_now(), "finished_at": None, "elapsed_seconds": None,
-            "prompt": prompt, "generation": {**request["generation"], "enable_thinking": False},
+            "prompt": prompt,
+            "generation": {**request["generation"], **chat_template_settings(request["model_id"])},
             "limits": limits, "submission_ref": None, "visible_outcome": "unavailable",
             "evidence_ref": None, "error_summary": None,
         }

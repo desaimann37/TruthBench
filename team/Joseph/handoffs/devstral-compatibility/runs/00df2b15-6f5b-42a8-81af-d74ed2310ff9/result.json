@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "00df2b15-6f5b-42a8-81af-d74ed2310ff9",
+  "status": "error",
+  "started_at": "2026-12-03T20:59:31Z",
+  "finished_at": "2026-12-03T20:59:45Z",
+  "elapsed_seconds": 13.829,
+  "prompt": "Solve the programming problem using the available tools. Read statement.md for the task and visible_tests.json for the visible cases. Write your Python solution in submission.py.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": 30,
+    "max_total_tokens": 100000
+  },
+  "submission_ref": null,
+  "visible_outcome": "unavailable",
+  "evidence_ref": "evidence.json",
+  "error_summary": "Invalid task data, model response, or submission."
+}
