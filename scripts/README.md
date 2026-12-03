@@ -80,6 +80,8 @@ is being set up.
 For rehearsal without a GPU, copy both the
 [audited Standard handoff](../team/Joseph/handoffs/first-standard/) and the
 [live APPS agent handoff](../team/Joseph/handoffs/first-agent-apps49/) into the
-same empty data directory. Merge their `batches/` and `runs/` directories.
-This gives the app five saved attempts with distinct IDs, including the
-audited Standard baseline and the three agent conditions on the same APPS split.
+same empty data directory. Add the
+[live LiveCodeBench agent handoff](../team/Joseph/handoffs/first-agent-livecodebench/)
+to rehearse both benchmarks. Merge the `batches/` and `runs/` directories.
+Together they give the app eight saved attempts with distinct IDs, with an
+audited Standard baseline and three agent conditions per benchmark.
