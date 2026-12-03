@@ -44,3 +44,10 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 - Added a Hopper execution mode using Bubblewrap and the official Python 3.12 slim image unpacked by Apptainer. Verified separate networking, a read-only root, no host scratch or process mounts, and normal standard input and output on the allocated node. Docker remains the local default.
 - Completed the [live Qwen A/B/C batch on `apps-49`](handoffs/first-agent-apps49/), batch `329ae9f9-c5e3-4fb8-8149-93b031f05cb4`. All three runs passed 7/7 visible cases, used the same digit-block algorithm, and recorded no test edits. Verified the exported archive checksum, artifact links, matched settings, and Python submissions. Released the GPU after exporting the artifacts.
 - Mann can load the GitHub handoff in the app. Tisha needs to audit the three frozen submissions against `apps-49-s1-seed678` and add the three audit records. The direct SSH tunnel and automatic held-out integration are still unverified.
+
+## December 3, 2026
+
+- Added a Hopper mode that starts Qwen, consumes a staged app batch in the same allocation, and exports runner records for replay or audit. Verified the export against the saved Standard and APPS runs and checked that referenced evidence survives while audit files and raw logs stay out of the archive.
+- Staged and queued the matched Qwen LiveCodeBench A/B/C batch for `lcb-abc393_d`, split `lcb-abc393_d-s1-seed678`. Verified the upload checksum and Slurm script syntax. Batch `000bc298-21b5-4c65-b323-ae03f1a651e9` is scheduled as Hopper job `4268501`. The earlier serving-only allocation was canceled after the replacement was accepted. The new run results and held-out grades are pending.
+- Documented the [app-to-Hopper handoff and offline replay](../../scripts/README.md#send-an-app-batch-to-hopper) so Mann can check launch and result loading as soon as the app publishes requests. The same handoff provides Tisha with frozen submissions under the original run IDs.
+- Put the verified [model setup, evaluation method, and pilot results](PILOT_WRITEUP.md) in one place for the presentation and paper. The write-up marks agent audits as pending.

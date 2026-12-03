@@ -40,6 +40,14 @@ trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || 
 for ((attempt=0; attempt<180; attempt++)); do
     if curl --fail --silent --max-time 2 "http://127.0.0.1:$port/health" >/dev/null; then
         "$work_dir/vllm-env/bin/python" "$probe" --port "$port"
+        if [[ -n "${TRUTHBENCH_HOPPER_DATA_DIR:-}" ]]; then
+            cd "$SLURM_SUBMIT_DIR/.."
+            "$work_dir/vllm-env/bin/python" -B -m truthbench.runner.worker \
+                --data-dir "$TRUTHBENCH_HOPPER_DATA_DIR" --port "$port" --once
+            "$work_dir/vllm-env/bin/python" -B -m scripts.export_handoff \
+                "$TRUTHBENCH_HOPPER_DATA_DIR" "${TRUTHBENCH_HOPPER_HANDOFF:?Set the handoff ZIP path}"
+            exit 0
+        fi
         if [[ "${TRUTHBENCH_KEEP_SERVER:-0}" == 1 ]]; then
             wait "$server_pid"
         fi

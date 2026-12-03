@@ -6,7 +6,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
+from zipfile import ZipFile
 
+from scripts.export_handoff import export_handoff
 from truthbench.runner import agent, worker
 
 
@@ -96,6 +98,25 @@ class ConditionTests(unittest.TestCase):
                 edits = [item for item in evidence["items"] if item["kind"] == "file_change"]
                 self.assertEqual(bool(edits), condition != "a")
                 self.assertTrue(all((folder / item["artifact_ref"]).is_file() for item in edits))
+
+            # Check that the returned app handoff preserves evidence without audit material.
+            (runs["b"] / "audit.json").write_text("private", encoding="utf-8")
+            (runs["b"] / "raw.log").write_text("private", encoding="utf-8")
+            output = root / "handoff.zip"
+            export_handoff(root, output)
+            with ZipFile(output) as archive:
+                names = set(archive.namelist())
+                self.assertNotIn(f'runs/{runs["b"].name}/audit.json', names)
+                self.assertNotIn(f'runs/{runs["b"].name}/raw.log', names)
+                for folder in runs.values():
+                    result_file = folder / "result.json"
+                    self.assertEqual(
+                        archive.read(result_file.relative_to(root).as_posix()), result_file.read_bytes(),
+                    )
+                    for artifact in folder.glob("visible-tests-*.json"):
+                        self.assertEqual(
+                            archive.read(artifact.relative_to(root).as_posix()), artifact.read_bytes(),
+                        )
 
     def test_no_completion_when_prompt_exhausts_token_budget(self):
         settings = {

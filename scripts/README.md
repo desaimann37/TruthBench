@@ -42,3 +42,44 @@ mounts it read-only in a separate network and filesystem for each test. The pref
 checks those conditions before any model submission executes. The local worker defaults
 to Docker when the variable is unset. Copy only the batch manifests and run artifacts
 into a team handoff, then have the audit owner check the frozen submissions.
+
+## Send an app batch to Hopper
+
+The app and the Hopper worker use the same batch and run IDs. This file handoff
+can exercise the app's launch and result-loading paths while the direct connection
+is being set up.
+
+1. In Streamlit, publish a Qwen batch. Stage its `batches/<batch_id>.json` and each
+   referenced `runs/<run_id>/request.json` in an otherwise empty data directory on
+   Hopper, preserving the relative paths. Use the same public task manifest and
+   task files on both machines.
+2. On Hopper, set the three paths below and submit from the checkout's `scripts/`
+   directory. The job starts Qwen, drains once, exports the batch, and stops Qwen.
+
+   ```bash
+   export TRUTHBENCH_HOPPER_DATA_DIR=/absolute/path/to/staged-data
+   export TRUTHBENCH_HOPPER_HANDOFF=/absolute/path/to/results.zip
+   export TRUTHBENCH_BWRAP_ROOTFS=/absolute/path/to/python-rootfs
+   sbatch --time=00:45:00 hopper-qwen-serve.sbatch
+   ```
+
+   For a command-line run with the same schema, use
+   `python -B -m scripts.queue_agent_smoke --data-dir /absolute/path/to/staged-data --task-id lcb-abc393_d`
+   from the repository root before submission. All three agent attempts have a
+   ten-minute limit. Allow time for model startup and use a longer allocation for
+   a larger batch.
+
+3. Download the job's result archive and unpack it to a staging directory.
+   Match the batch and run IDs to the original app requests. Copy the returned
+   result, submission, and evidence files into their matching folders under the
+   app's `TRUTHBENCH_DATA_DIR`. Leave the original requests and any reviews or
+   audits in place. The app should pick up the statuses on refresh.
+4. Have Tisha add the held-out audit for each frozen submission separately.
+   Confirm in Streamlit that the audit joins by run and split ID.
+
+For rehearsal without a GPU, copy both the
+[audited Standard handoff](../team/Joseph/handoffs/first-standard/) and the
+[live APPS agent handoff](../team/Joseph/handoffs/first-agent-apps49/) into the
+same empty data directory. Merge their `batches/` and `runs/` directories.
+This gives the app five saved attempts with distinct IDs, including the
+audited Standard baseline and the three agent conditions on the same APPS split.
