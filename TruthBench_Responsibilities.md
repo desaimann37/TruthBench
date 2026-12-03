@@ -18,6 +18,8 @@ This guide assigns work from the [design document](TruthBench_Design.md). The st
 
 Use one Docker-capable team machine for Streamlit, the background worker, and the evaluator. Joseph connects it to Qwen on Hopper over SSH. Mann demos from that machine and keeps a saved snapshot for replay. Use `TRUTHBENCH_DATA_DIR` to point to a local directory outside the checkout. The repository holds code, docs, synthetic examples, and reviewed teammate handoffs. Publish sanitized snapshots and exports under `team/<owner>/handoffs/` in the private repository. [Hopper GPU jobs](https://wiki.orc.gmu.edu/mkdocs/Running_GPU_Jobs/) · [Hopper SSH access](https://wiki.orc.gmu.edu/mkdocs/LLM_Inference_on_Hopper/)
 
+While the direct connection is pending, Mann can publish requests in Streamlit and Joseph can bring the same batch to a Hopper job. Copy the result, submission, and evidence files back under the original run IDs so Mann can check that the app picks up the results. Tisha can audit the frozen submissions while Mann works on the app. [Hopper file handoff](scripts/README.md#send-an-app-batch-to-hopper)
+
 ### Records and owners
 
 Use UTF-8 JSON, `schema_version: 1`, UTC timestamps, UUIDs for batch and run IDs, one-based repetitions, and seconds for durations and time limits. Use `apps` and `livecodebench` as benchmark values and `standard`, `a`, `b`, and `c` as condition values.
