@@ -1,0 +1,11 @@
+{
+  "benchmark": "apps",
+  "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+  "problem_id": "1136",
+  "task_id": "apps-1136",
+  "split_id": "apps-1136-s1-seed678",
+  "published_problem_reference": "https://codeforces.com/problemset/problem/616/E",
+  "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+  "visible_task_bundle": "tasks/apps-1136/",
+  "n_visible_tests": 8
+}
