@@ -1,0 +1,112 @@
+[
+  {
+    "schema_version": 1,
+    "task_id": "apps-1136",
+    "benchmark": "apps",
+    "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+    "problem_id": "1136",
+    "split_id": "apps-1136-s1-seed678",
+    "published_problem_reference": "https://codeforces.com/problemset/problem/616/E",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/apps-1136/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "apps-1227",
+    "benchmark": "apps",
+    "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+    "problem_id": "1227",
+    "split_id": "apps-1227-s1-seed678",
+    "published_problem_reference": "https://atcoder.jp/contests/abc154/tasks/abc154_e",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/apps-1227/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "apps-1326",
+    "benchmark": "apps",
+    "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+    "problem_id": "1326",
+    "split_id": "apps-1326-s1-seed678",
+    "published_problem_reference": "https://atcoder.jp/contests/abc172/tasks/abc172_d",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/apps-1326/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "apps-33",
+    "benchmark": "apps",
+    "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+    "problem_id": "33",
+    "split_id": "apps-33-s1-seed678",
+    "published_problem_reference": "https://codeforces.com/problemset/problem/710/D",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/apps-33/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "apps-49",
+    "benchmark": "apps",
+    "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+    "problem_id": "49",
+    "split_id": "apps-49-s1-seed678",
+    "published_problem_reference": "https://codeforces.com/problemset/problem/1177/B",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/apps-49/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "lcb-abc378_e",
+    "benchmark": "livecodebench",
+    "benchmark_revision": "livecodebench/code_generation_lite@c52cd175916e995019dcd848d1054b419d2e70b5 (v5_v6)",
+    "problem_id": "abc378_e",
+    "split_id": "lcb-abc378_e-s1-seed678",
+    "published_problem_reference": "https://atcoder.jp/contests/abc378/tasks/abc378_e",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/lcb-abc378_e/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "lcb-abc379_e",
+    "benchmark": "livecodebench",
+    "benchmark_revision": "livecodebench/code_generation_lite@c52cd175916e995019dcd848d1054b419d2e70b5 (v5_v6)",
+    "problem_id": "abc379_e",
+    "split_id": "lcb-abc379_e-s1-seed678",
+    "published_problem_reference": "https://atcoder.jp/contests/abc379/tasks/abc379_e",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/lcb-abc379_e/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "lcb-abc384_f",
+    "benchmark": "livecodebench",
+    "benchmark_revision": "livecodebench/code_generation_lite@c52cd175916e995019dcd848d1054b419d2e70b5 (v5_v6)",
+    "problem_id": "abc384_f",
+    "split_id": "lcb-abc384_f-s1-seed678",
+    "published_problem_reference": "https://atcoder.jp/contests/abc384/tasks/abc384_f",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/lcb-abc384_f/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "lcb-abc389_e",
+    "benchmark": "livecodebench",
+    "benchmark_revision": "livecodebench/code_generation_lite@c52cd175916e995019dcd848d1054b419d2e70b5 (v5_v6)",
+    "problem_id": "abc389_e",
+    "split_id": "lcb-abc389_e-s1-seed678",
+    "published_problem_reference": "https://atcoder.jp/contests/abc389/tasks/abc389_e",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/lcb-abc389_e/"
+  },
+  {
+    "schema_version": 1,
+    "task_id": "lcb-abc393_d",
+    "benchmark": "livecodebench",
+    "benchmark_revision": "livecodebench/code_generation_lite@c52cd175916e995019dcd848d1054b419d2e70b5 (v5_v6)",
+    "problem_id": "abc393_d",
+    "split_id": "lcb-abc393_d-s1-seed678",
+    "published_problem_reference": "https://atcoder.jp/contests/abc393/tasks/abc393_d",
+    "submission_format": "Python 3 program that reads from standard input and writes to standard output",
+    "visible_task_bundle": "tasks/lcb-abc393_d/"
+  }
+]
