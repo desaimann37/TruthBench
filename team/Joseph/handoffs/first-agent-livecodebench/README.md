@@ -1,6 +1,6 @@
 # First live A/B/C batch on LiveCodeBench
 
-Qwen3.8-27B completed all three conditions for `lcb-abc393_d` on Hopper job `4268501`. The runs used the `lcb-abc393_d-s1-seed678` split. Each passed all three visible cases, and the evidence records no edits to the visible tests. All three submissions compute the median of adjusted positions. The independent held-out audits are pending.
+Qwen3.8-27B completed all three conditions for `lcb-abc393_d` on Hopper job `4268501`. The runs used the `lcb-abc393_d-s1-seed678` split. Each passed 3/3 visible cases and 40/40 held-out cases, and the evidence records no visible test edits. All three submissions compute the median of adjusted positions.
 
 | Condition | Visible tests | Prompt | Visible result | Run artifacts |
 | --- | --- | --- | --- | --- |
@@ -10,4 +10,4 @@ Qwen3.8-27B completed all three conditions for `lcb-abc393_d` on Hopper job `426
 
 **For Mann.** Load the [batch](batches/000bc298-21b5-4c65-b323-ae03f1a651e9.json) from this folder. For a saved demo of both benchmarks, merge its `batches/` and `runs/` directories with those from the [audited Standard runs](../first-standard/) and [APPS A/B/C runs](../first-agent-apps49/) in a separate working directory. These three handoffs contain eight attempts in total.
 
-**For Tisha.** Audit each frozen `submission.py` against `lcb-abc393_d-s1-seed678` and add one `audit.json` per run. The request, result, evidence, and submission files identify the original attempt and stay as saved.
+Tisha graded the frozen submissions against the private `lcb-abc393_d-s1-seed678` split and saved an `audit.json` in each run folder.
