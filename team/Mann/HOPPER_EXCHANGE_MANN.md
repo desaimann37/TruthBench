@@ -8,7 +8,7 @@ All commands run in PowerShell from the root of your TruthBench checkout.
 
 ### 1. Publish the code so Joseph can pull it
 
-Only after you have verified the app locally. Joseph needs `scripts/exchange.py` in his Hopper checkout.
+Done on December 5, 2026: [PR #25](https://github.com/desaimann37/TruthBench/pull/25). Joseph's Hopper checkout needs `scripts/exchange.py` from this branch. Push later changes the same way, after checking them locally.
 
 ```powershell
 git switch mann/streamlit-app
@@ -20,11 +20,11 @@ git push -u origin mann/streamlit-app
 
 Name the paths as above rather than using `git add -A`, so no app data folder is committed by mistake.
 
-Open the pull request to `main` and tell Joseph the branch name. He can use the branch before it is merged.
+Open the pull request to `main` and tell Joseph the branch name. Joseph can use the branch before it is merged.
 
 ### 2. Give Joseph's Hopper key push access
 
-Joseph sends one line starting with `ssh-ed25519`, his public key. In GitHub, open **desaimann37/TruthBench → Settings → Deploy keys → Add deploy key**:
+Joseph sends one line starting with `ssh-ed25519`: the public key. In GitHub, open **desaimann37/TruthBench → Settings → Deploy keys → Add deploy key**:
 
 - Title: `Joseph Hopper exchange`
 - Key: paste the line
@@ -42,13 +42,13 @@ $env:TRUTHBENCH_DATA_DIR = "$HOME\truthbench-data"     # use a full path, not a 
 
 ### 4. Create the exchange branch
 
-The first watcher run creates the `exchange` branch on GitHub. It has its own history and holds only the exchange folders.
+Done on December 5, 2026. The first watcher run creates the `exchange` branch on GitHub. It has its own history and holds only the exchange folders.
 
 ```powershell
 python -m scripts.exchange watch --create
 ```
 
-Stop it with Ctrl-C once it prints `Created the exchange branch on the remote.` Then tell Joseph to run his check.
+Stop it with Ctrl-C once it prints `Created the exchange branch on the remote.` Then tell Joseph to run the check in Joseph's setup step 5.
 
 ## Each live test session
 
@@ -69,7 +69,7 @@ Stop it with Ctrl-C once it prints `Created the exchange branch on the remote.` 
 4. **Launch in the app.** On **Configure and run**, pick the problems and setting and press **Launch batch**. Under **Batch progress**, the card shows `🛰️ Hopper round 1 · sent, waiting for Hopper to pick it up`. It changes to `running` within about a minute, and each run turns completed as it finishes. You do not need to reload.
 5. **Review and compare** as results arrive. **Open in Compare** pairs A/B or B/C as soon as both sides exist.
 6. **Retry** a timeout or error from **Review evidence → Attempt history**. The watcher sends it as round 2 automatically, and the retry joins the same attempt chain.
-7. **When you are done**, stop the watcher with Ctrl-C and tell Joseph so he can release the GPU.
+7. **When you are done**, stop the watcher with Ctrl-C and tell Joseph, so the GPU job can be released.
 
 The watcher only sends runs launched **after** it started. Batches queued earlier, such as your first test launch `2866e035`, go out only when you ask:
 
@@ -86,7 +86,7 @@ Use this for the first joint session. Record each item in your [work log](WORK_L
 - [ ] **Standard only**, one APPS problem: `done · 1 completed` within a few minutes. The submission shows in Review.
 - [ ] **A/B comparison** on the same problem: the two runs arrive one at a time. Compare shows the pair, and Review shows any visible-test edits in B.
 - [ ] **Retry:** retrying a timeout or error sends round 2. Attempt history shows the original and the retry, and Compare uses the retry once it has completed.
-- [ ] **Endpoint loss:** Joseph cancels the job mid-batch. The card shows `waiting · The model endpoint is not answering`. After his new job and `serve`, the remaining runs arrive and nothing runs twice.
+- [ ] **Endpoint loss:** Joseph cancels the job mid-batch. The card shows `waiting · The model endpoint is not answering`. After a new job and `serve`, the remaining runs arrive and nothing runs twice.
 - [ ] **Replay:** pressing Launch again with the same settings does not create or send a second batch.
 - [ ] **Export:** CSV and JSON include the new runs. Audits stay pending until Tisha's `audit.json` is imported.
 - [ ] **Devstral:** a Devstral batch during a Qwen session shows `waiting · needs the devstral model` until Joseph serves Devstral.
@@ -113,7 +113,7 @@ python -m scripts.exchange send --batch <batch_id> --note "first live test"
 | --- | --- |
 | `The exchange branch is not on the remote yet` | Run `watch --create` once (setup step 4). |
 | `git fetch failed` / push errors | Check `git ls-remote origin` works. The Git Credential Manager may need you to sign in again. |
-| Card stays at `sent, waiting for Hopper to pick it up` | Joseph's `serve` is not running. Check with him. |
+| Card stays at `sent, waiting for Hopper to pick it up` | Joseph's `serve` is not running. Check with Joseph. |
 | `failed · … is above the agreed limit` | The launch exceeded the limits in the guide. Launch with the defaults. |
 | `failed · …` for any other reason | Read the message, fix the cause with Joseph, then `send --batch <id>` to send the runs still queued. |
 | `Kept the local file; Hopper's copy differs` | A local worker wrote a result first. Keep the Hopper copy by moving the local `result.json` out of the run folder; the watcher imports Hopper's on its next check. |

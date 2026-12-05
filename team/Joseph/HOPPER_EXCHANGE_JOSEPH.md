@@ -10,7 +10,7 @@ Run these in an authenticated Open OnDemand shell or a login-node SSH session.
 
 ### 1. Get the code
 
-Mann pushes `mann/streamlit-app` once he has verified the app. Until it is merged:
+The code is on the `mann/streamlit-app` branch, [PR #25](https://github.com/desaimann37/TruthBench/pull/25). Until it is merged:
 
 ```bash
 cd ~/TruthBench          # your Hopper checkout; adjust the path
@@ -39,7 +39,7 @@ Host github-truthbench
     IdentitiesOnly yes
 ```
 
-If outgoing port 22 is blocked, use `HostName ssh.github.com` and add `Port 443`. Once Mann confirms he added the key with write access, check it:
+If outgoing port 22 is blocked, use `HostName ssh.github.com` and add `Port 443`. Once Mann confirms the key is added with write access, check it:
 
 ```bash
 ssh -T github-truthbench
@@ -72,7 +72,7 @@ unset TRUTHBENCH_HOPPER_DATA_DIR TRUTHBENCH_HOPPER_HANDOFF   # these turn a serv
 
 ### 5. Check
 
-After Mann has created the `exchange` branch:
+The `exchange` branch already exists on GitHub:
 
 ```bash
 source ~/truthbench-exchange.env
@@ -138,7 +138,7 @@ Nothing by hand. The archive and status are pushed automatically. Please:
 
 - Add a [work log](WORK_LOG.md) entry for each session with the job IDs, the batch IDs (`exchange status` lists them), and anything that went wrong.
 - Keep raw logs on Hopper: `$SCRATCH/truthbench/exchange/<batch>/round-N.log` and `scripts/slurm-<job>.out`. They are not pushed.
-- Tisha's audits are not part of this. She audits the frozen submissions as before.
+- Audits are not part of the exchange. Tisha audits the frozen submissions as before.
 
 ## If something goes wrong
 

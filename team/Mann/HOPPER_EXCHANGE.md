@@ -1,6 +1,6 @@
 # Run app batches on Hopper automatically
 
-Mann launches a batch in the Streamlit app on his laptop. Joseph's Hopper session runs it on the A100. Each run's result appears in the app as soon as that run finishes. No one copies ZIP files by hand and there is no SSH tunnel. The two machines only talk to GitHub, through one extra branch of this private repository, using [scripts/exchange.py](../../scripts/exchange.py).
+Mann launches a batch in the Streamlit app on a laptop. Joseph's Hopper session runs it on the A100. Each run's result appears in the app as soon as that run finishes. No one copies ZIP files by hand and there is no SSH tunnel. The two machines only talk to GitHub, through one extra branch of this private repository, using [scripts/exchange.py](../../scripts/exchange.py).
 
 Step-by-step instructions:
 
