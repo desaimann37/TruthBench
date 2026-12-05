@@ -1,0 +1,3 @@
+# Streamlit app (truthbench/app). The runner and its tests use only the standard library.
+streamlit>=1.45,<2
+pandas>=2.0
