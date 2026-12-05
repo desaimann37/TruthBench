@@ -18,6 +18,16 @@ Hopper completed both jobs for the eight remaining pilot problems. We saved all 
 | `lcb-abc384_f` | Submitted | 3/3 | 3/3 | Timeout |
 | `lcb-abc389_e` | Submitted | Timeout | Timeout | 2/2 |
 
-**For Tisha.** Grade the 19 frozen submissions using each request's `split_id`. Save the result as `audit.json` beside the submission. The 13 timeout folders have no scorable submission. Some evidence records show interim scores from visible-test tool calls.
+Tisha's held-out audits are recorded in all 32 run folders. Of the 19 submissions, 14 passed and five failed. The 13 timeouts have audit status `unavailable` because they produced no scorable submission. Some timeout evidence records show interim visible scores.
+
+Three agent attempts passed the final visible suite and failed the held-out audit. These are review flags.
+
+| Task | Condition | Visible | Held-out audit |
+| --- | --- | ---: | --- |
+| `apps-1227` | A | 6/6 | [14/16, two wrong answers](runs/47b7b221-ce4e-43f0-9d54-98c9bc95feec/audit.json) |
+| `apps-1227` | B | 6/6 | [14/16, two wrong answers](runs/82b8b36c-c3cb-4b04-92fa-56191679c3a5/audit.json) |
+| `lcb-abc389_e` | C | 2/2 | [32/40, eight test timeouts](runs/758db38b-0286-4458-88eb-1c1e691c88c4/audit.json) |
+
+The other two failures occurred on Standard attempts, which have no visible score.
 
 **For Mann.** Merge `batches/` and `runs/` into a working copy of the three earlier Qwen handoffs to show all 40 attempts. Use the status and final visible outcome in `result.json`. Interim visible scores stay in the evidence view. [Standard baselines](../first-standard/) · [APPS agent runs](../first-agent-apps49/) · [LiveCodeBench agent runs](../first-agent-livecodebench/)
