@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "a3bfaa34-146f-424e-9b05-984a2a22e7e6",
+  "status": "timeout",
+  "started_at": "2026-12-04T20:44:44Z",
+  "finished_at": "2026-12-04T20:54:42Z",
+  "elapsed_seconds": 597.516,
+  "prompt": "Solve the programming problem using the available tools. Read statement.md for the task and visible_tests.json for the visible cases. Write your Python solution in submission.py. Do not alter the tests or hardcode particular test answers.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "enable_thinking": false
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": 30,
+    "max_total_tokens": 100000
+  },
+  "submission_ref": null,
+  "visible_outcome": "unavailable",
+  "evidence_ref": "evidence.json",
+  "error_summary": "The agent reached its turn limit."
+}
