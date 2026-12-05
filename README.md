@@ -2,11 +2,21 @@
 
 TruthBench is a CS 678 Streamlit workbench for comparing coding-agent runs on APPS and LiveCodeBench. Start with the [design document](TruthBench_Design.md) and the [team responsibilities and interface guide](TruthBench_Responsibilities.md).
 
+## Run the app
+
+```bash
+pip install -r requirements-app.txt
+python -m scripts.build_demo_data --data-dir ../truthbench-data
+TRUTHBENCH_DATA_DIR=../truthbench-data streamlit run truthbench/app/main.py
+```
+
+The second command loads the saved Qwen pilot and Devstral check so the app works without a model. See the [app guide](truthbench/app/README.md) for the screens, the worker connection, and the records the app writes.
+
 ## Team folders
 
 - [Joseph's work log](team/Joseph/WORK_LOG.md)
 - [Tisha's notes and handoffs](team/Tisha/)
-- [Mann's notes and handoffs](team/Mann/)
+- [Mann's work log](team/Mann/WORK_LOG.md), [notes and handoffs](team/Mann/)
 
 ## Repository layout
 

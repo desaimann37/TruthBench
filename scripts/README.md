@@ -2,6 +2,15 @@
 
 Put scripts for starting the local app and worker, launching a Hopper model job, and checking that the model endpoint is reachable here. Document inputs and take machine-specific paths and credentials from local configuration. [Pilot architecture](../TruthBench_Design.md#pilot-architecture)
 
+## Load saved records for the app
+
+`build_demo_data` merges every saved team handoff into one app data directory, so the demo, rehearsals, and usability sessions do not wait on a model. It never overwrites an existing record and can be rerun. `--export` also writes the checked CSV, JSON, and summary files.
+
+```bash
+python -m scripts.build_demo_data --data-dir ../truthbench-data
+python -m scripts.build_demo_data --data-dir ../truthbench-data --export team/Mann/handoffs/demo-build
+```
+
 ## Qwen smoke test on Hopper
 
 Run these commands from this directory on Hopper. The setup job installs the model-serving environment and downloads the pinned Qwen checkpoint into personal scratch. The GPU job waits for setup and checks both a plain completion and a structured tool call. It exits after the checks to release the GPU.
@@ -42,6 +51,18 @@ mounts it read-only in a separate network and filesystem for each test. The pref
 checks those conditions before any model submission executes. The local worker defaults
 to Docker when the variable is unset. Copy only the batch manifests and run artifacts
 into a team handoff, then have the audit owner check the frozen submissions.
+
+## Run app batches on Hopper through the exchange
+
+`exchange.py` automates the handoff below through the `exchange` branch of this repository. A watcher next to the app sends each launched batch and retry. A `serve` session on Hopper runs it with the worker, either inside a running Qwen job or as one `sbatch` job per batch, and pushes each finished run back. The watcher imports it, and the app updates while the batch runs.
+
+```bash
+python -m scripts.exchange watch                       # app machine, next to streamlit run
+"$SCRATCH/truthbench/vllm-env/bin/python" -m scripts.exchange serve --jobid "$job_id" \
+    --work-dir "$SCRATCH/truthbench/exchange"          # Hopper, in tmux
+```
+
+Guide: [How the Hopper exchange works](../team/Mann/HOPPER_EXCHANGE.md) · [Mann's steps](../team/Mann/HOPPER_EXCHANGE_MANN.md) · [Joseph's steps](../team/Joseph/HOPPER_EXCHANGE_JOSEPH.md)
 
 ## Send an app batch to Hopper
 
