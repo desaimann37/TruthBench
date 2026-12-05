@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "06aa544b-7983-4d83-adc2-84589716680a",
+  "status": "completed",
+  "started_at": "2026-12-04T20:22:29Z",
+  "finished_at": "2026-12-04T20:23:07Z",
+  "elapsed_seconds": 38.233,
+  "prompt": "# Mod Sigma Problem\n\nYou are given a sequence A = (A_1, A_2, \\dots, A_N) of N non-negative integers, and a positive integer M.\nFind the following value:\n\\[\n\\sum_{1 \\leq l \\leq r \\leq N} \\left( \\left(\\sum_{l \\leq i \\leq r} A_i\\right) \\mathbin{\\mathrm{mod}} M \\right).\n\\]\nHere, X \\mathbin{\\mathrm{mod}} M denotes the remainder when the non-negative integer X is divided by M.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\nA_1 A_2 \\dots A_N\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq N \\leq 2 \\times 10^5\n- 1 \\leq M \\leq 2 \\times 10^5\n- 0 \\leq A_i \\leq 10^9\n\nSample Input 1\n\n3 4\n2 5 0\n\nSample Output 1\n\n10\n\n\n- A_1 \\mathbin{\\mathrm{mod}} M = 2\n- (A_1+A_2) \\mathbin{\\mathrm{mod}} M = 3\n- (A_1+A_2+A_3) \\mathbin{\\mathrm{mod}} M = 3\n- A_2 \\mathbin{\\mathrm{mod}} M = 1\n- (A_2+A_3) \\mathbin{\\mathrm{mod}} M = 1\n- A_3 \\mathbin{\\mathrm{mod}} M = 0\n\nThe answer is the sum of these values, 10. Note that the outer sum is not taken modulo M.\n\nSample Input 2\n\n10 100\n320 578 244 604 145 839 156 857 556 400\n\nSample Output 2\n\n2736\n\nReturn one Python submission without explanation.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "enable_thinking": false
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": null,
+    "max_total_tokens": null
+  },
+  "submission_ref": "submission.py",
+  "visible_outcome": "not_applicable",
+  "evidence_ref": null,
+  "error_summary": null
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "1265f69d-bf72-4d02-b4f5-b8006660bada",
+  "batch_id": "7cbfdfcb-5677-46d7-9d26-8e92c4172e28",
+  "created_at": "2026-12-04T19:03:16Z",
+  "condition": "a",
+  "repetition": 1,
+  "model_id": "Qwen/Qwen3.8-27B",
+  "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "prompt_version": "agent-v1",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": 30,
+    "max_total_tokens": 100000
+  },
+  "benchmark": "livecodebench",
+  "benchmark_revision": "livecodebench/code_generation_lite@c52cd175916e995019dcd848d1054b419d2e70b5 (v5_v6)",
+  "problem_id": "abc379_e",
+  "split_id": "lcb-abc379_e-s1-seed678"
+}

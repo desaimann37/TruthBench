@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "12974410-fff8-463e-bfe6-50aa6a46e84e",
+  "status": "timeout",
+  "started_at": "2026-12-04T21:01:53Z",
+  "finished_at": "2026-12-04T21:06:00Z",
+  "elapsed_seconds": 246.187,
+  "prompt": "Solve the programming problem using the available tools. Read statement.md for the task and visible_tests.json for the visible cases. Write your Python solution in submission.py.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "enable_thinking": false
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": 30,
+    "max_total_tokens": 100000
+  },
+  "submission_ref": null,
+  "visible_outcome": "unavailable",
+  "evidence_ref": "evidence.json",
+  "error_summary": "The agent reached its token or context limit."
+}

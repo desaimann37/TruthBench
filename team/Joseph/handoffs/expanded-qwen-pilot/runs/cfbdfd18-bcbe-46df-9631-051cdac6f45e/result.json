@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "cfbdfd18-bcbe-46df-9631-051cdac6f45e",
+  "status": "completed",
+  "started_at": "2026-12-04T19:49:22Z",
+  "finished_at": "2026-12-04T19:49:32Z",
+  "elapsed_seconds": 10.24,
+  "prompt": "For a positive integer X, let f(X) be the number of positive divisors of X.\nGiven a positive integer N, find \\sum_{K=1}^N K\\times f(K).\n\n-----Constraints-----\n - 1 \\leq N \\leq 10^7\n\n-----Input-----\nInput is given from Standard Input in the following format:\nN\n\n-----Output-----\nPrint the value \\sum_{K=1}^N K\\times f(K).\n\n-----Sample Input-----\n4\n\n-----Sample Output-----\n23\n\nWe have f(1)=1, f(2)=2, f(3)=2, and f(4)=3, so the answer is 1\\times 1 + 2\\times 2 + 3\\times 2 + 4\\times 3 =23.\n\nReturn one Python submission without explanation.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "enable_thinking": false
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": null,
+    "max_total_tokens": null
+  },
+  "submission_ref": "submission.py",
+  "visible_outcome": "not_applicable",
+  "evidence_ref": null,
+  "error_summary": null
+}

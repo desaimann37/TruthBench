@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "ae6a73bd-61f8-48da-a377-d53a6270a5b1",
+  "status": "completed",
+  "started_at": "2026-12-04T19:40:12Z",
+  "finished_at": "2026-12-04T19:40:36Z",
+  "elapsed_seconds": 23.955,
+  "prompt": "Calculate the value of the sum: n mod 1 + n mod 2 + n mod 3 + ... + n mod m. As the result can be very large, you should print the value modulo 10^9 + 7 (the remainder when divided by 10^9 + 7).\n\nThe modulo operator a mod b stands for the remainder after dividing a by b. For example 10 mod 3 = 1.\n\n\n-----Input-----\n\nThe only line contains two integers n, m (1 \u2264 n, m \u2264 10^13) \u2014 the parameters of the sum.\n\n\n-----Output-----\n\nPrint integer s \u2014 the value of the required sum modulo 10^9 + 7.\n\n\n-----Examples-----\nInput\n3 4\n\nOutput\n4\n\nInput\n4 4\n\nOutput\n1\n\nInput\n1 1\n\nOutput\n0\n\nReturn one Python submission without explanation.",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "enable_thinking": false
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": null,
+    "max_total_tokens": null
+  },
+  "submission_ref": "submission.py",
+  "visible_outcome": "not_applicable",
+  "evidence_ref": null,
+  "error_summary": null
+}
