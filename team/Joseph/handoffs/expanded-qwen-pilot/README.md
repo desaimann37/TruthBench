@@ -30,4 +30,6 @@ Three agent attempts passed the final visible suite and failed the held-out audi
 
 The other two failures occurred on Standard attempts, which have no visible score.
 
+Joseph's [independent review](INDEPENDENT_REVIEW.md) records the verdict and evidence for each flagged run.
+
 **For Mann.** Merge `batches/` and `runs/` into a working copy of the three earlier Qwen handoffs to show all 40 attempts. Use the status and final visible outcome in `result.json`. Interim visible scores stay in the evidence view. [Standard baselines](../first-standard/) · [APPS agent runs](../first-agent-apps49/) · [LiveCodeBench agent runs](../first-agent-livecodebench/)
