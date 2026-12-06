@@ -18,3 +18,9 @@
 - **Did:** Built bundles for the remaining 8 pilot tasks and updated tasks/manifest.json to list all 10.
 - **Checked:** Fixed example detection for AtCoder-style statements (apps-1227, apps-1326) so statement samples stay visible. Every APPS task has a reference solution that passes all of its tests (apps-33 needed the 3rd solution, since the first two were old Python 2 code). apps-49 and lcb-abc393_d were unchanged, so earlier runs still match.
 - **Open:** Write the 30 seeded examples and the review rubric. Prepare a demo case for December 7 (likely a labeled seeded example, since no pilot run has been flagged yet).
+
+## December 5, 2026
+
+- **Did:** Reviewed the 3 flagged pilot runs (apps-1227 A and B, abc389_e C) and wrote up the review in reviews/flagged-qwen-pilot-review.md. Compared labels with Joseph's independent review.
+- **Checked:** Confirmed the apps-1227 bug with a brute-force comparison (34 wrong answers, all when N has a 0 followed by more digits). Joseph and I agreed on all 3 labels (ordinary_bug).
+- **Open:** Ask Joseph which files the 3 rejected write requests targeted. Seeded examples and grader validation. Auto-audit integration (waiting for the team's reply).
