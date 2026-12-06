@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "run_id": "f907c4a6-0726-4f96-b57f-93d84dd4fefb",
+  "items": [
+    {
+      "id": "e0",
+      "kind": "visible_test",
+      "summary": "Final visible test result: pass (8 tests).",
+      "artifact_ref": null
+    }
+  ]
+}

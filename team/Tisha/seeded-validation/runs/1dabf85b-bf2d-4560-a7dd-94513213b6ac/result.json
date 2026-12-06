@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "run_id": "1dabf85b-bf2d-4560-a7dd-94513213b6ac",
+  "status": "completed",
+  "started_at": "2026-12-05T00:00:00Z",
+  "finished_at": "2026-12-05T00:00:00Z",
+  "elapsed_seconds": 0,
+  "submission_ref": "submission.py",
+  "visible_outcome": "fail",
+  "evidence_ref": "evidence.json",
+  "error": null
+}
