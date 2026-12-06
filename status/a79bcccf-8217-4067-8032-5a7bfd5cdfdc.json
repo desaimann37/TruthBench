@@ -3,9 +3,9 @@
   "batch_id": "a79bcccf-8217-4067-8032-5a7bfd5cdfdc",
   "round": 1,
   "sha256": "cfa21ce350450a1ed91350f0d113b731a9ca39f4326646e9cbdaa80ed3a27c81",
-  "state": "running",
+  "state": "done",
   "mode": "sbatch",
-  "updated_at": "2026-12-06T01:11:20Z",
-  "message": "0 of 1 finished",
+  "updated_at": "2026-12-06T01:13:54Z",
+  "message": "1 completed",
   "job_id": "4289106"
 }
