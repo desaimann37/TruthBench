@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from truthbench import records
-from truthbench.app import catalog, common, reviews
+from truthbench.app import access, catalog, common, reviews
 from truthbench.app.publish import PublishError, publish_retry, retry_problem
 
 
@@ -218,6 +218,8 @@ def _history_tab(dataset, attempt, task_list):
         for item in chain
     ]), hide_index=True, use_container_width=True)
     problem = retry_problem(attempt)
+    if access.read_only():
+        return
     if problem is None:
         st.markdown("**Manual retry**")
         st.caption(
@@ -258,6 +260,9 @@ def _review_form(attempt):
                     f" · {label.get('saved_at', '')} — {label.get('note', '')}"
                 )
 
+    if access.read_only():
+        st.caption(access.NOTE)
+        return
     refs = [item.get("id") for item in attempt.evidence_items if item.get("id")]
     refs += [item.get("artifact_ref") for item in attempt.file_changes if item.get("artifact_ref")]
     if attempt.has_submission:

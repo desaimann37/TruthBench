@@ -14,6 +14,7 @@ import re
 from tempfile import NamedTemporaryFile
 from zipfile import BadZipFile, ZipFile
 
+from truthbench.app.access import require_writable
 from truthbench.records import is_canonical_uuid
 
 
@@ -147,6 +148,7 @@ def _import_members(root, members):
 
 
 def import_folder(root, folder):
+    require_writable()
     folder = Path(folder)
     if not (folder / "batches").is_dir() and not (folder / "runs").is_dir():
         raise ValueError("The folder has no batches/ or runs/ directory.")
@@ -155,6 +157,7 @@ def import_folder(root, folder):
 
 def import_zip(root, data):
     """Import from a ZIP path or file-like object."""
+    require_writable()
     return _import_members(root, list(_members_from_zip(data)))
 
 

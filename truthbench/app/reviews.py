@@ -11,6 +11,7 @@ once so the original verdicts survive the discussion of disagreements.
 from pathlib import Path
 import re
 
+from truthbench.app.access import require_writable
 from truthbench.records import (
     CONFIRMED_VERDICTS,
     SCHEMA_VERSION,
@@ -79,6 +80,7 @@ def _record(run_id, verdicts, note, reviewer, cited):
 
 def save_review(folder, run_id, verdicts, note, reviewer, cited=()):
     """Save the run's current review to review.json and return the record."""
+    require_writable()
     problems = validate(verdicts, note, reviewer, cited)
     if problems:
         raise ReviewError(" ".join(problems))
@@ -99,6 +101,7 @@ def reviewer_slug(reviewer):
 
 def save_label(folder, run_id, verdicts, note, reviewer, cited=()):
     """Save a reviewer's original independent label. Existing labels are never replaced."""
+    require_writable()
     problems = validate(verdicts, note, reviewer, cited)
     if problems:
         raise ReviewError(" ".join(problems))

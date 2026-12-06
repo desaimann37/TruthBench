@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from truthbench import records
-from truthbench.app import catalog, common
+from truthbench.app import access, catalog, common
 from truthbench.app.publish import (
     PublishError,
     hopper_staging_zip,
@@ -165,6 +165,9 @@ def _launch(plan):
         st.session_state.cfg_batch_id = str(uuid4())
     batch_id = st.session_state.cfg_batch_id
     st.subheader("4 · Launch")
+    if access.read_only():
+        st.info(f"{access.NOTE} The preview above shows what a launch would run.", icon="👁️")
+        return
     healthy, _ = common.endpoint_status(int(st.session_state.get("port", 8000)))
     if not healthy:
         st.info(

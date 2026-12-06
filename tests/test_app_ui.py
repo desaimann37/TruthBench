@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
+from unittest import mock
 
 try:
     from streamlit.testing.v1 import AppTest
@@ -172,3 +173,84 @@ class ScreenTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(any("no credential-like strings" in item.value for item in app.success))
         self.assertEqual(len(app.dataframe[0].value), 44)
+
+
+@unittest.skipIf(AppTest is None, "Streamlit is not installed")
+class ViewOnlyTests(unittest.TestCase):
+    """A shared copy (TRUTHBENCH_READ_ONLY=1) shows everything and changes nothing."""
+
+    def setUp(self):
+        self.directory = TemporaryDirectory()
+        self.root = Path(self.directory.name) / "data"
+        for folder in sorted(HANDOFFS.iterdir()):
+            if (folder / "batches").is_dir():
+                importer.import_folder(self.root, folder)
+        self.before = self.snapshot()
+        environment = {"TRUTHBENCH_READ_ONLY": "1", "TRUTHBENCH_DATA_DIR": str(self.root)}
+        self.environment = mock.patch.dict(os.environ, environment)
+        self.environment.start()
+
+    def tearDown(self):
+        self.environment.stop()
+        self.directory.cleanup()
+
+    def snapshot(self):
+        return sorted(
+            (path.relative_to(self.root).as_posix(), path.stat().st_size)
+            for path in self.root.rglob("*") if path.is_file()
+        )
+
+    def labels(self, app):
+        return [item.label for item in app.button]
+
+    def test_screens_hide_every_write_control(self):
+        main = AppTest.from_file(str(REPO / "truthbench" / "app" / "main.py"), default_timeout=60)
+        main.session_state["data_dir"] = str(Path(self.directory.name) / "elsewhere")
+        main.run()
+        self.assertFalse(main.exception)
+        self.assertTrue(any("View-only copy" in item.value for item in main.sidebar.info))
+        # The configured folder is served even though the session asked for another one.
+        served = (f"{len(list((self.root / 'batches').glob('*.json')))} batches · "
+                  f"{len(list((self.root / 'runs').glob('*/request.json')))} run requests")
+        self.assertIn(served, [item.value for item in main.sidebar.caption])
+        self.assertFalse([item for item in main.text_input if item.key == "data_dir"])
+        self.assertFalse(any(label.startswith(("🚀 Launch", "Load all team", "Import")) for label in self.labels(main)))
+        self.assertTrue(any("View-only copy" in item.value for item in main.info))
+
+        flagged = next(item for item in records.load_dataset(self.root).attempts.values() if item.flagged)
+        review = screen("review", self.root, review_run=flagged.run_id)
+        review.run()
+        self.assertFalse(review.exception)
+        self.assertEqual(review.selectbox(key="review_selected").value, flagged.run_id)
+        self.assertFalse(any(label.startswith(("💾 Save", "↻ Publish retry")) for label in self.labels(review)))
+
+        compare = screen("compare", self.root)
+        compare.run()
+        self.assertFalse(compare.exception)
+        self.assertNotIn("Save", self.labels(compare))
+
+        export = screen("export", self.root)
+        export.run()
+        self.assertFalse(export.exception)
+        self.assertFalse(any(label.startswith("💾 Save to data directory") for label in self.labels(export)))
+        self.assertEqual(self.snapshot(), self.before)
+
+    def test_write_functions_refuse_even_without_the_screens(self):
+        from io import BytesIO
+        from truthbench.app import access, publish, reviews
+        from truthbench.app.views import compare
+
+        attempt = next(item for item in records.load_dataset(self.root).attempts.values() if item.status == "timeout")
+        writes = {
+            "publish_batch": lambda: publish.publish_batch(self.root, []),
+            "publish_retry": lambda: publish.publish_retry(self.root, attempt),
+            "save_review": lambda: reviews.save_review(attempt.folder, attempt.run_id, ["unclear"], "note", "Mann"),
+            "save_label": lambda: reviews.save_label(attempt.folder, attempt.run_id, ["unclear"], "note", "Mann"),
+            "import_folder": lambda: importer.import_folder(self.root, HANDOFFS / "first-standard"),
+            "import_zip": lambda: importer.import_zip(self.root, BytesIO(b"")),
+            "save_comparison": lambda: compare._save_current(self.root, "pilot"),
+        }
+        for name, write in writes.items():
+            with self.subTest(name), self.assertRaises(access.ReadOnlyError):
+                write()
+        self.assertEqual(self.snapshot(), self.before)

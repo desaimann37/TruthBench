@@ -8,7 +8,7 @@ import urllib.request
 import streamlit as st
 
 from truthbench import records
-from truthbench.app import catalog
+from truthbench.app import access, catalog
 
 
 DEFAULT_DATA_DIR = catalog.REPO_ROOT / ".truthbench-data"
@@ -35,6 +35,9 @@ AUDIT_TEXT = {
 
 
 def data_dir():
+    if access.read_only():
+        # A shared copy always serves the configured folder; viewers cannot point it elsewhere.
+        return Path(os.environ.get("TRUTHBENCH_DATA_DIR") or str(DEFAULT_DATA_DIR)).expanduser()
     if "data_dir" not in st.session_state:
         st.session_state.data_dir = os.environ.get("TRUTHBENCH_DATA_DIR") or str(DEFAULT_DATA_DIR)
     return Path(st.session_state.data_dir).expanduser()
