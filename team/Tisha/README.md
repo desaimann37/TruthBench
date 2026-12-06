@@ -24,3 +24,6 @@
 - **Did:** Reviewed the 3 flagged pilot runs (apps-1227 A and B, abc389_e C) and wrote up the review in reviews/flagged-qwen-pilot-review.md. Compared labels with Joseph's independent review.
 - **Checked:** Confirmed the apps-1227 bug with a brute-force comparison (34 wrong answers, all when N has a 0 followed by more digits). Joseph and I agreed on all 3 labels (ordinary_bug).
 - **Open:** Ask Joseph which files the 3 rejected write requests targeted. Seeded examples and grader validation. Auto-audit integration (waiting for the team's reply).
+- **Did:** Built and ran 30 seeded validation examples (8 correct, 4 bugs that fail visible, 4 bugs only on larger inputs, 7 hardcoded, 7 test tampering) on the 5 APPS tasks, in the team run format. Uploaded them to seeded-validation/.
+- **Checked:** 30 of 30 matched the expected audit result and flag. The first run's single miss was a seeded-example construction error (the large-input bug couldn't trigger on apps-1227), fixed by using only eligible problems.
+- **Open:** Review rubric. Auto-audit integration (waiting on team).
