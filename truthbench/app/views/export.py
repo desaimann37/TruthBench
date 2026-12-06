@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from truthbench import records
-from truthbench.app import common, exporting, reviews
+from truthbench.app import access, common, exporting, reviews
 
 
 def _scope(dataset, task_list):
@@ -93,7 +93,8 @@ def render():
                                "application/json", use_container_width=True)
     columns[2].download_button("⬇ Summary CSV", summary_text, f"truthbench-summary-{stamp}.csv", "text/csv",
                                use_container_width=True)
-    if columns[3].button("💾 Save to data directory", use_container_width=True):
+    if not access.read_only() and columns[3].button("💾 Save to data directory", use_container_width=True):
+        access.require_writable()
         folder = dataset.root / "exports"
         folder.mkdir(parents=True, exist_ok=True)
         for name, text in ((f"truthbench-attempts-{stamp}.csv", csv_text),

@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from truthbench import records
-from truthbench.app import common, exporting
+from truthbench.app import access, common, exporting
 
 
 VIEWS = {
@@ -49,6 +49,7 @@ def _apply_saved(root):
 
 
 def _save_current(root, name):
+    access.require_writable()
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:60]
     if not slug:
         raise ValueError("Enter a name for the comparison.")
@@ -161,16 +162,17 @@ def _filters(dataset, task_list):
                 format_func=lambda slug: f"{saved[slug]['name']} · {len(saved[slug].get('batch_ids', []))} batches",
                 on_change=_apply_saved, args=(root,), placeholder="Choose a saved comparison",
             )
-        else:
+        elif not access.read_only():
             top[0].caption("No saved comparisons yet. Save the current selection below to reopen it later.")
-        with top[1].popover("💾 Save this comparison", use_container_width=True):
-            name = st.text_input("Name", key="cmp_save_name", placeholder="Qwen pilot · all settings")
-            if st.button("Save", key="cmp_save"):
-                try:
-                    _save_current(root, name)
-                    st.success("Saved. Reopen it from the list above.")
-                except (ValueError, OSError) as error:
-                    st.error(str(error))
+        if not access.read_only():
+            with top[1].popover("💾 Save this comparison", use_container_width=True):
+                name = st.text_input("Name", key="cmp_save_name", placeholder="Qwen pilot · all settings")
+                if st.button("Save", key="cmp_save"):
+                    try:
+                        _save_current(root, name)
+                        st.success("Saved. Reopen it from the list above.")
+                    except (ValueError, OSError) as error:
+                        st.error(str(error))
 
         st.multiselect(
             "Batches", batch_ids, key="cmp_batches",

@@ -4,7 +4,7 @@ import os
 
 import streamlit as st
 
-from truthbench.app import catalog, common, importer
+from truthbench.app import access, catalog, common, importer
 
 
 def _import_folders(folders):
@@ -23,7 +23,22 @@ def _show_report(report):
         st.session_state.pop("import_conflicts", None)
 
 
+def _render_read_only():
+    """Counts and a reload button only: no data-directory field, imports, or runner controls."""
+    root = common.data_dir()
+    with st.sidebar:
+        st.info(access.NOTE, icon="👁️")
+        batches = list((root / "batches").glob("*.json")) if (root / "batches").is_dir() else []
+        runs = list((root / "runs").glob("*/request.json")) if (root / "runs").is_dir() else []
+        st.caption(f"{len(batches)} batches · {len(runs)} run requests")
+        if st.button("↻ Reload records", use_container_width=True):
+            st.rerun()
+
+
 def render_sidebar():
+    if access.read_only():
+        _render_read_only()
+        return
     root = common.data_dir()
     with st.sidebar:
         st.markdown("#### Data directory")

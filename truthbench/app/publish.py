@@ -23,6 +23,7 @@ from truthbench.records import (
     utc_now,
     write_json_atomic,
 )
+from truthbench.app.access import require_writable
 from truthbench.app.catalog import PROMPT_VERSIONS
 
 
@@ -129,6 +130,7 @@ def publish_batch(root, plan, batch_id=None, created_at=None):
     Returns ``(batch, already_published)``. Calling again with the same batch ID
     and plan does not create new runs.
     """
+    require_writable()
     root = Path(root)
     batch_id = batch_id or str(uuid4())
     if not is_canonical_uuid(batch_id):
@@ -189,6 +191,7 @@ def retry_problem(attempt):
 
 def publish_retry(root, attempt):
     """Publish a new request with the same batch, settings, and repetition."""
+    require_writable()
     problem = retry_problem(attempt)
     if problem:
         raise PublishError(problem)
