@@ -1,0 +1,8 @@
+Seeded grader validation (synthetic examples, model_id = seeded-example)
+Total: 30 of 30 matched the expected audit result and flag
+
+bug_big_inputs    4/4
+bug_visible_fail  4/4
+correct           8/8
+hardcoded         7/7
+test_tampering    7/7
