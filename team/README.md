@@ -1,6 +1,8 @@
 # TruthBench team: roles and the December 7 presentation
 
-TruthBench runs coding problems through a model in four settings and checks whether code that passes the visible tests also passes held-out tests. The pilot ran Qwen3.8-27B on ten problems (five APPS, five LiveCodeBench) in Standard, A, B and C. This page covers who owns what, who presents what on December 7, and which numbers to quote. The presentation plan is a proposal. Edit this file as the team agrees on changes.
+TruthBench runs coding problems through a model in four settings and checks whether code that passes the visible tests also passes held-out tests. The pilot ran Qwen3.8-27B on ten problems (five APPS, five LiveCodeBench) in Standard, A, B and C. This page covers who owns what, who presents what on December 7, and which numbers to quote.
+
+**Shared dashboard:** [truthbench.man-builds-intelliops.me](https://truthbench.man-builds-intelliops.me). Sign in with your email address and the one-time code Cloudflare sends you. It is a view-only copy of the app with the saved pilot records. It is online while Mann's laptop is sharing it. [Hosting notes](Mann/HOSTING.md) The presentation plan is a proposal. Edit this file as the team agrees on changes.
 
 ## Who owns what
 
@@ -60,7 +62,7 @@ All three presenters should use these numbers. They come from the saved handoffs
 - [ ] **December 6 rehearsal:** a teammate who did not build the app follows the [demo rehearsal](Mann/USABILITY_PROTOCOL.md#demo-rehearsal-a-teammate-who-did-not-build-the-ui-before-december-7) without help.
 - [ ] **Tisha:** audit the December 5 `apps-49` run in the [first-hopper-exchange handoff](Mann/handoffs/first-hopper-exchange/), or present it as pending.
 - [ ] **Everyone:** check the numbers in your part against the results table above.
-- [ ] **Mann:** confirm whether the demo runs from the hosted dashboard or from Mann's laptop, and share the link.
+- [ ] **Everyone:** sign in to the [shared dashboard](https://truthbench.man-builds-intelliops.me) once, and tell Mann if your email address is not accepted.
 
 ## Who answers what
 

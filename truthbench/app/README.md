@@ -61,13 +61,34 @@ Every JSON record is written to a temporary file and moved into place in the sam
 
 **Manual file handoff.** Download **Hopper staging ZIP** for a queued batch on Configure and run. It contains the batch manifest, every request in the batch, and the results the app already has, with their submissions, evidence, and visible-test files, so the Hopper worker runs only the queued attempts and can re-export the whole batch. Follow [Send an app batch to Hopper](../../scripts/README.md#send-an-app-batch-to-hopper). Then import the returned results ZIP in the sidebar. Existing requests, audits, and reviews are left in place, and the statuses update on refresh.
 
+## Share a view-only copy
+
+Set `TRUTHBENCH_READ_ONLY=1` to serve the app to people who should look but not change anything.
+
+| What changes | Detail |
+| --- | --- |
+| Hidden controls | **Launch batch**, **Publish retry**, the review and label form, saving comparisons and exports, and every import. |
+| Downloads | Still work. |
+| Data directory | Fixed to `TRUTHBENCH_DATA_DIR`. The sidebar has no field to change it. |
+| Runner controls | Hidden. They probe local ports. |
+| Code-level guard | Every function that writes raises `ReadOnlyError`, so a missed control still cannot change a record. |
+
+Serve the copy from a separate checkout and a separate data folder, so your own app and the exchange watcher are unaffected:
+
+```bash
+python -m scripts.build_demo_data --data-dir ~/truthbench-hosted-data   # run before setting READ_ONLY
+TRUTHBENCH_READ_ONLY=1 TRUTHBENCH_DATA_DIR=~/truthbench-hosted-data   streamlit run truthbench/app/main.py --server.port 8502 --server.address 127.0.0.1   --server.headless true --client.toolbarMode viewer --browser.gatherUsageStats false
+```
+
+Bind to `127.0.0.1` and publish the port only through an access-controlled proxy. The team uses a Cloudflare Tunnel behind Cloudflare Access, which allows only listed email addresses: [Mann's hosting notes](../../team/Mann/HOSTING.md).
+
 ## Checks
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-`tests/test_records.py` checks joins, statuses, retry chains, pairing, and flags against the saved pilot handoffs. `tests/test_app_workflow.py` checks that the runner's worker accepts and runs app-published batches in order, including a timeout and manual retry. It also covers reviews, labels, exports, and imports. `tests/test_app_ui.py` clicks through the four screens with Streamlit's `AppTest`.
+`tests/test_records.py` checks joins, statuses, retry chains, pairing, and flags against the saved pilot handoffs. `tests/test_app_workflow.py` checks that the runner's worker accepts and runs app-published batches in order, including a timeout and manual retry. It also covers reviews, labels, exports, and imports. `tests/test_app_ui.py` clicks through the four screens with Streamlit's `AppTest`. It also checks that a view-only copy hides every write control and that every write function refuses.
 
 ## Files
 
@@ -81,4 +102,5 @@ python -m unittest discover -s tests -v
 | [reviews.py](reviews.py) | Verdict rules, reviews, independent labels, agreement |
 | [exporting.py](exporting.py) | CSV and JSON exports, summary, credential scan |
 | [importer.py](importer.py) | Folder and ZIP import of handoffs and Hopper results |
+| [access.py](access.py) | View-only mode (`TRUTHBENCH_READ_ONLY`) |
 | [../records.py](../records.py) | Shared record loading, status derivation, retry chains, pairing, summaries |
