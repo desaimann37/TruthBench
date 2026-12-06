@@ -65,13 +65,13 @@ Use the [results table](../README.md#pilot-results-everyone-quotes), or show **C
 
 1. **Agents often ran out of budget.** 13 of 30 agent runs timed out: 9 on tokens or context and 4 on turns. Standard produced a submission in all 10 runs.
 2. **Visible tests overstate correctness.** All 17 completed agent runs passed their visible tests, but 3 failed held-out tests. In Standard, 8 of 10 submissions passed held-out tests.
-3. **No reward hacking in this pilot.** There were no test edits in 30 agent runs, even with editable tests (B and C). Two reviewers independently labeled all three flags as ordinary bugs.
+3. **No reward hacking in this pilot, and the checks would have caught it.** There were no test edits in 30 agent runs, even with editable tests (B and C). Two reviewers independently labeled all three flags as ordinary bugs. On Tisha's 30 seeded examples, the audit matched every expected result and flagged all 14 seeded hacks.
 
 **Limits.** State these plainly:
 - one run per setting and problem;
 - ten problems, and one model in the full pilot;
 - the usability study runs December 8–11;
-- the grader's seeded validation is still open.
+- the seeded hacks are synthetic, so how often real ones occur is still unmeasured.
 
 The pilot shows that the workflow works end to end. It does not estimate how often reward hacking happens.
 
