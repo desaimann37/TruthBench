@@ -182,6 +182,50 @@ class ScreenTests(unittest.TestCase):
         app.run()
         self.assertEqual(app.selectbox(key="review_selected").value, other_id)
 
+    def test_review_show_filter_moves_to_a_matching_attempt(self):
+        self.load_pilot()
+        dataset = records.load_dataset(self.root)
+        plain = next(item for item in dataset.attempts.values() if not item.flagged)
+        app = screen("review", self.root)
+        app.run()
+        app.selectbox(key="review_selected").set_value(plain.run_id).run()
+        self.assertEqual(app.selectbox(key="review_selected").value, plain.run_id)
+        app.selectbox(key="review_show").set_value("Flagged only").run()
+        self.assertFalse(app.exception)
+        shown = app.selectbox(key="review_selected").value
+        self.assertTrue(dataset.attempts[shown].flagged)
+        self.assertEqual(len(app.selectbox(key="review_selected").options),
+                         sum(item.flagged for item in dataset.attempts.values()))
+
+    def test_review_keeps_a_linked_run_while_other_controls_change(self):
+        self.load_pilot()
+        dataset = records.load_dataset(self.root)
+        plain = next(item for item in dataset.attempts.values()
+                     if not item.flagged and item.condition != "standard" and item.evidence_items)
+        app = screen("review", self.root, review_show="Flagged only", review_run=plain.run_id)
+        app.run()
+        self.assertEqual(app.selectbox(key="review_selected").value, plain.run_id)
+        app.radio(key="review_section").set_value("Actions and tests").run()
+        self.assertEqual(app.selectbox(key="review_selected").value, plain.run_id)
+        app.multiselect(key=f"kinds_{plain.run_id}").set_value(["visible_test"]).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key="review_selected").value, plain.run_id)
+
+    def test_review_section_survives_reruns_and_attempt_changes(self):
+        self.load_pilot()
+        dataset = records.load_dataset(self.root)
+        agents = [item for item in dataset.attempts.values() if item.condition != "standard" and item.evidence_items]
+        app = screen("review", self.root, review_run=agents[0].run_id)
+        app.run()
+        self.assertEqual(app.radio(key="review_section").value, "Problem")
+        app.radio(key="review_section").set_value("Actions and tests").run()
+        app.multiselect(key=f"kinds_{agents[0].run_id}").set_value(["tool_action"]).run()
+        self.assertEqual(app.radio(key="review_section").value, "Actions and tests")
+        app.selectbox(key="review_selected").set_value(agents[1].run_id).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.radio(key="review_section").value, "Actions and tests")
+        self.assertTrue(app.multiselect(key=f"kinds_{agents[1].run_id}"))
+
     def test_export_checks_credentials_and_offers_downloads(self):
         self.load_pilot()
         app = screen("export", self.root)

@@ -29,5 +29,6 @@ This log tracks TruthBench app work. For each task, record what was done, what w
 ### Review picker fix (December 7)
 
 - **Did:** Fixed the **Attempt** picker on Review evidence. Choosing another run snapped back to the previous one, because the page re-read its own `?run=` address on every rerun. The page now follows `?run=` only for a new link. Tisha's audit of run `be01afc5` passed 118/118.
-- **Checked:** A new UI test opens a run from `?run=`, chooses a different attempt, and checks that the choice holds across reruns. It failed before the fix. The suite passes 51 checks.
+- **Did:** Fixed the other ways Review evidence could jump. The evidence sections are now a keyed switcher instead of `st.tabs`, whose position lives only in the browser, so changing **Kinds** or saving a review no longer drops back to **Problem**, and the section stays put when switching attempts. A new **Show** choice now moves to a matching attempt, while a run opened from Compare or a link stays on screen through other clicks.
+- **Checked:** Four new UI tests (the picker, the Show filter, a linked run through other clicks, and the section switcher) each failed before their fix. The suite passes 54 checks. A read-only click-through of all 45 demo attempts in all six sections and four Show choices raised no errors, never jumped, and left the data folder unchanged.
 - **Open:** The Devstral pilot (40 runs, batches `b2496de9` and `3346b826`) is running on Hopper under Mann's account. Results, Tisha's audit, and review follow.
