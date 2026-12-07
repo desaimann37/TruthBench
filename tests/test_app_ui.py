@@ -166,6 +166,22 @@ class ScreenTests(unittest.TestCase):
         reloaded.run()
         self.assertTrue(any("Ordinary bug" in item.value for item in reloaded.success))
 
+    def test_review_attempt_picker_keeps_a_new_choice(self):
+        # The page writes ?run=<shown run> to the address bar; that link must not pull the
+        # picker back to the old run when the reviewer chooses another attempt.
+        self.load_pilot()
+        run_ids = list(records.load_dataset(self.root).attempts)
+        app = screen("review", self.root)
+        app.query_params["run"] = run_ids[0]
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key="review_selected").value, run_ids[0])
+        other_id = run_ids[1]
+        app.selectbox(key="review_selected").set_value(other_id).run()
+        self.assertEqual(app.selectbox(key="review_selected").value, other_id)
+        app.run()
+        self.assertEqual(app.selectbox(key="review_selected").value, other_id)
+
     def test_export_checks_credentials_and_offers_downloads(self):
         self.load_pilot()
         app = screen("export", self.root)

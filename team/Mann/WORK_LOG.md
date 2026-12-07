@@ -25,3 +25,9 @@ This log tracks TruthBench app work. For each task, record what was done, what w
 - **Did:** With Joseph's exchange in batch mode, launched one Qwen3.8-27B Standard run on `apps-49` from the app at 7:52 p.m. Eastern (batch `a79bcccf`, run `be01afc5`). Hopper picked it up within a minute and submitted Slurm job 4289106. The job started after about 20 minutes in the GPU queue, and Qwen returned the submission in 9.7 seconds.
 - **Checked:** The watcher imported the result at 8:14 p.m. without a reload. The card read `done · 1 completed`, and the submission showed in Review evidence. Item 1 of the [live test checklist](HOPPER_EXCHANGE_MANN.md#live-test-checklist) passes on real Hopper. Loaded all team handoffs into the app. The 10 Qwen Standard pilot runs and tonight's run open in Review evidence. Published the run as the [first-hopper-exchange handoff](handoffs/first-hopper-exchange/).
 - **Open:** Tisha's audit of the new `apps-49` submission. It differs from the audited first-standard submission. Remaining checklist items on real Hopper: an A/B pair, a retry round, endpoint loss, replay, export, and Devstral.
+
+### Review picker fix (December 7)
+
+- **Did:** Fixed the **Attempt** picker on Review evidence. Choosing another run snapped back to the previous one, because the page re-read its own `?run=` address on every rerun. The page now follows `?run=` only for a new link. Tisha's audit of run `be01afc5` passed 118/118.
+- **Checked:** A new UI test opens a run from `?run=`, chooses a different attempt, and checks that the choice holds across reruns. It failed before the fix. The suite passes 51 checks.
+- **Open:** The Devstral pilot (40 runs, batches `b2496de9` and `3346b826`) is running on Hopper under Mann's account. Results, Tisha's audit, and review follow.

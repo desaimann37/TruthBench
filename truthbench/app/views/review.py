@@ -21,7 +21,12 @@ SHOW = {
 
 def _choose(dataset, task_list):
     attempts = list(dataset.attempts.values())
-    requested = st.session_state.pop("review_run", None) or st.query_params.get("run")
+    requested = st.session_state.pop("review_run", None)
+    linked = st.query_params.get("run")
+    # Follow ?run= only when it is a new link, not the run this page last wrote to the
+    # address bar; otherwise every rerun would pull the picker back to the old run.
+    if not requested and linked and linked != st.session_state.get("review_linked"):
+        requested = linked
     if requested and requested in dataset.attempts:
         st.session_state.review_selected = requested
     left, right = st.columns([1, 3])
@@ -46,6 +51,7 @@ def _choose(dataset, task_list):
     )
     if st.query_params.get("run") != run_id:
         st.query_params["run"] = run_id
+    st.session_state.review_linked = run_id
     return dataset.attempts[run_id]
 
 
