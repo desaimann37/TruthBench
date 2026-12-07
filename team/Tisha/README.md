@@ -40,7 +40,7 @@ Then mention `lcb-abc389_e` C briefly: an honest approach that is too slow, with
 
 **Hand back to Mann** for the export and the results. Questions on problems, splits, the grader, verdicts or flagged cases come to you.
 
-Before December 7: audit the December 5 `apps-49` run in [first-hopper-exchange](../Mann/handoffs/first-hopper-exchange/), or present it as pending. Use the numbers in the [team results table](../README.md#pilot-results-everyone-quotes).
+The December 5 `apps-49` run in [first-hopper-exchange](../Mann/handoffs/first-hopper-exchange/) passed its audit on December 6 (118/118). Use the numbers in the [team results table](../README.md#pilot-results-everyone-quotes).
 
 ## Links
 
