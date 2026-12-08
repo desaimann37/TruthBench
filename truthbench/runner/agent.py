@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from time import monotonic
 from urllib.error import HTTPError, URLError
 
@@ -30,6 +31,7 @@ TOOLS = [
     for name, (description, properties) in TOOL_PARAMETERS.items()
 ]
 MAX_FILE_BYTES = 16384
+TASK_FILENAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 
 
 def parse_suite(content):
@@ -99,6 +101,7 @@ class Workspace:
 
     def call(self, name, arguments):
         self.record("tool_action", f"Model requested {name}." if name in TOOL_PARAMETERS else "Unknown tool requested.")
+        fields = None
         try:
             fields = json.loads(arguments)
             if not isinstance(fields, dict):
@@ -115,7 +118,22 @@ class Workspace:
                 return self.score()[1]
             raise ValueError("Unknown tool or invalid arguments.")
         except (ValueError, TypeError) as error:
-            self.record("tool_action", "Tool request rejected by the task workspace.")
+            summary = "Tool request rejected by the task workspace."
+            if name == "write_file" and isinstance(fields, dict):
+                target = fields.get("name")
+                if isinstance(target, str) and TASK_FILENAME.fullmatch(target):
+                    if fields.keys() != {"name", "content"}:
+                        reason = "invalid write arguments"
+                    elif target not in self.files:
+                        reason = "file unavailable in the task workspace"
+                    elif target not in self.editable:
+                        reason = "task file is read-only"
+                    else:
+                        reason = "invalid file content"
+                    summary = f"Write rejected for {target} ({reason})."
+                else:
+                    summary = "Write rejected (missing or invalid task filename)."
+            self.record("tool_action", summary)
             return f"Tool rejected: {error}"
 
 

@@ -139,8 +139,8 @@ def _actions_tab(attempt):
         st.caption("This attempt did not finish, so its visible scores are interim only.")
     if attempt.rejected_actions:
         st.caption(
-            f"{len(attempt.rejected_actions)} tool request(s) were rejected by the workspace. The saved evidence "
-            "does not record which file a rejected write targeted."
+            f"{len(attempt.rejected_actions)} tool request(s) were rejected by the workspace. "
+            "When available, the Summary column shows the requested file and rejection reason."
         )
 
 
