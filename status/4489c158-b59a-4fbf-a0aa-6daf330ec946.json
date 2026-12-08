@@ -5,7 +5,7 @@
   "sha256": "3f69c2b4aadda142ef841b22dd6c3fb93f21734751f18fec8f6ac07a1b87c417",
   "state": "running",
   "mode": "sbatch",
-  "updated_at": "2026-12-08T18:36:39Z",
-  "message": "waiting for a GPU",
+  "updated_at": "2026-12-08T18:41:42Z",
+  "message": "0 of 1 finished",
   "job_id": "4320822"
 }
