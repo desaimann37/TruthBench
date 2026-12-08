@@ -42,12 +42,12 @@ The app's launch path was checked end to end on Mann's machine. An app-published
 
 **What still needs attention.**
 
-- A live Streamlit-launched batch on Qwen has not run yet. It needs the Hopper tunnel or the staging-ZIP file handoff.
-- No reviews or independent labels are saved yet. Cohen's kappa needs two reviewers' labels on a shared sample.
+- A [live Qwen Standard run](../first-hopper-exchange/) launched from Streamlit, returned automatically through the Hopper exchange, and passed 118/118 held-out cases. Its handoff is separate from this saved export.
+- This export predates the two independent reviews. Joseph and Tisha later agreed on all three flags. See the [review records](../../../Tisha/review/flagged-qwen-pilot-review.md).
 - Held-out audits are still manual, so new runs show `pending audit` until `audit.json` arrives.
 - Usability sessions have not been run.
 
 **Who should act next.**
 
-- **Joseph**: publish a small Qwen batch from the app, for example one problem with the A/B preset plus the Standard reference. Run it with the staging ZIP or the tunnel, import the returned ZIP in the sidebar, and confirm the statuses update. Then enter your three independent labels from `INDEPENDENT_REVIEW.md` on the Review page with **Save as: Independent label**.
+- **Joseph**: verify one Devstral batch launched from the app and returned through the Hopper exchange. Then enter your three independent labels from `INDEPENDENT_REVIEW.md` on the Review page with **Save as: Independent label**.
 - **Tisha**: record your independent labels for the three flagged runs before you compare them with Joseph's. Add `audit.json` files for any new app-launched run. Choose the demo case to save as a run review.

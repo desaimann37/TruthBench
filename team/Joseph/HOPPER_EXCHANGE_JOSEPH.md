@@ -2,7 +2,7 @@
 
 Mann launches batches in the app. Your `serve` session on Hopper picks them up from the `exchange` branch of this repository and runs them with your existing worker, then pushes each finished run back. Mann sees the results in the app as they finish. Nothing in the runner, the sandbox, or the job scripts changes. How it works and what travels: [the guide](../Mann/HOPPER_EXCHANGE.md). Mann's side: [Mann's steps](../Mann/HOPPER_EXCHANGE_MANN.md).
 
-You need a Hopper checkout with `scripts/exchange.py`, push access to this repository from Hopper, a persistent sandbox image, and a running Qwen job during test sessions.
+You need a Hopper checkout with `scripts/exchange.py`, push access to this repository from Hopper, a persistent sandbox image, and either a running model job for live mode or a batch-mode listener.
 
 ## One-time setup (about 20 minutes)
 
@@ -10,15 +10,16 @@ Run these in an authenticated Open OnDemand shell or a login-node SSH session.
 
 ### 1. Get the code
 
-The code is on the `mann/streamlit-app` branch, [PR #25](https://github.com/desaimann37/TruthBench/pull/25). Until it is merged:
+Use `main`. Joseph's existing checkout is `$SCRATCH/truthbench/exchange-main`. Source the exchange environment before pulling so Git uses the dedicated SSH configuration.
 
 ```bash
-cd ~/TruthBench          # your Hopper checkout; adjust the path
-git fetch origin
-git switch mann/streamlit-app
+source ~/truthbench-exchange.env
+cd "$SCRATCH/truthbench/exchange-main"
+git pull --ff-only
+git log -1 --oneline
 ```
 
-After the merge, use `git switch main && git pull` instead.
+For a fresh checkout, set up the SSH key and session environment below, then run `git clone --single-branch --branch main "$TRUTHBENCH_EXCHANGE_REMOTE" "$SCRATCH/truthbench/exchange-main"`.
 
 ### 2. Let Hopper push to the repository
 
@@ -29,7 +30,7 @@ ssh-keygen -t ed25519 -N "" -C "truthbench exchange on hopper" -f ~/.ssh/truthbe
 cat ~/.ssh/truthbench_exchange.pub     # send this one line to Mann; never send the private key
 ```
 
-Add this to `~/.ssh/config`:
+Save this as `~/.ssh/truthbench_exchange_config`. Joseph's existing configuration also pins GitHub's published host key.
 
 ```text
 Host github-truthbench
@@ -42,7 +43,7 @@ Host github-truthbench
 If outgoing port 22 is blocked, use `HostName ssh.github.com` and add `Port 443`. Once Mann confirms the key is added with write access, check it:
 
 ```bash
-ssh -T github-truthbench
+ssh -F ~/.ssh/truthbench_exchange_config -T github-truthbench
 # Hi desaimann37/TruthBench! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
@@ -64,6 +65,7 @@ Create `~/truthbench-exchange.env`:
 
 ```bash
 module load hosts/hopper gnu/12.3.0 python/3.11.7-cx
+export GIT_SSH_COMMAND="ssh -F $HOME/.ssh/truthbench_exchange_config"
 export TRUTHBENCH_EXCHANGE_REMOTE=git@github-truthbench:desaimann37/TruthBench.git
 export TRUTHBENCH_BWRAP_ROOTFS="$SCRATCH/truthbench/python-rootfs"
 export TB_PY="$SCRATCH/truthbench/vllm-env/bin/python"
@@ -76,9 +78,9 @@ The `exchange` branch already exists on GitHub:
 
 ```bash
 source ~/truthbench-exchange.env
-cd ~/TruthBench
+cd "$SCRATCH/truthbench/exchange-main"
 $TB_PY -m scripts.exchange status
-# Nothing has been sent yet.
+# Lists existing exchange batches and their current states.
 ```
 
 If you see `The exchange branch is not on the remote yet`, Mann has not run `watch --create` yet. A `git fetch failed` or `Permission denied` error points to step 2.
@@ -91,7 +93,7 @@ Use live mode whenever Mann is testing live, rehearsing the demo, or running usa
 
    ```bash
    source ~/truthbench-exchange.env
-   cd ~/TruthBench/scripts
+   cd "$SCRATCH/truthbench/exchange-main/scripts"
    job_id=$(TRUTHBENCH_KEEP_SERVER=1 sbatch --parsable --time=03:00:00 hopper-qwen-serve.sbatch)
    squeue -j "$job_id"                 # wait for state R
    tail -f "slurm-$job_id.out"          # wait until both smoke checks pass, then Ctrl-C
@@ -102,7 +104,7 @@ Use live mode whenever Mann is testing live, rehearsing the demo, or running usa
 2. **Start `serve` in tmux** so it survives a dropped connection. Note which login node you are on and reattach there with `tmux attach -t truthbench`.
 
    ```bash
-   cd ~/TruthBench
+   cd "$SCRATCH/truthbench/exchange-main"
    tmux new -s truthbench
    source ~/truthbench-exchange.env
    $TB_PY -m scripts.exchange serve --jobid "$job_id" --work-dir "$SCRATCH/truthbench/exchange"
@@ -123,7 +125,7 @@ If the job hits its time limit mid-batch, `serve` reports `waiting · The model 
 For large or overnight batches, let `serve` submit one GPU job per batch through `hopper-qwen-serve.sbatch`. It uses the same variables as the manual file handoff and the model each batch asks for.
 
 ```bash
-cd ~/TruthBench
+cd "$SCRATCH/truthbench/exchange-main"
 tmux new -s truthbench-batch
 source ~/truthbench-exchange.env
 $TB_PY -m scripts.exchange serve --sbatch --work-dir "$SCRATCH/truthbench/exchange"

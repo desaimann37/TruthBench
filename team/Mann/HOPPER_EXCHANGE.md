@@ -47,16 +47,16 @@ These never go through the branch:
 - Held-out tests.
 - Raw model logs: `round-N.log` and `slurm-*.out` stay on Hopper.
 
-Runs still in progress are never pushed, so the app never imports a half-written result.
+The exchange publishes finished run records. The December 5 Qwen Standard run returned automatically and later passed 118/118 held-out cases. Devstral support is implemented, with a live app round trip still to verify. [Verified run](handoffs/first-hopper-exchange/)
 
 ## Who changes what
 
 | | Mann (app, laptop) | Joseph (runner, Hopper) | Tisha (audit) |
 | --- | --- | --- | --- |
-| Code | After verifying, push `mann/streamlit-app` (it contains `scripts/exchange.py`). | Check out that branch (later `main`) in the Hopper checkout. No changes to the runner or job scripts. | None. |
+| Code | Update the app checkout to `main`. | Update the Hopper checkout to `main`. | None. |
 | Access | Add Joseph's Hopper public key as a **deploy key with write access**. | Create the key on Hopper and an SSH host alias for it. | None. |
 | One-time | Create the `exchange` branch with the first `watch --create`. | Keep a persistent sandbox image and a small env file. | None. |
-| Each session | Run the app and `exchange watch` with the same `TRUTHBENCH_DATA_DIR`. | Start a Qwen job with `TRUTHBENCH_KEEP_SERVER=1`, then `exchange serve --jobid …` in tmux. | Audit the frozen submissions as before. Results ZIPs are on the branch, or use the app's export. Return `audit.json` as a handoff ZIP and Mann imports it from the sidebar. |
+| Each session | Run the app and `exchange watch` with the same `TRUTHBENCH_DATA_DIR`. | Start `serve --sbatch` to pick up the requested model, or use a running model job and `serve --jobid …`. | Audit the frozen submissions as before. Results ZIPs are on the branch, or use the app's export. Return `audit.json` as a handoff ZIP and Mann imports it from the sidebar. |
 | After the project | Delete the `exchange` branch and the deploy key. | Delete the key and `$SCRATCH/truthbench/exchange`. | None. |
 
 ## Two ways Joseph can run it

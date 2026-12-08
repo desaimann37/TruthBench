@@ -61,6 +61,10 @@ Every JSON record is written to a temporary file and moved into place in the sam
 
 **Manual file handoff.** Download **Hopper staging ZIP** for a queued batch on Configure and run. It contains the batch manifest, every request in the batch, and the results the app already has, with their submissions, evidence, and visible-test files, so the Hopper worker runs only the queued attempts and can re-export the whole batch. Follow [Send an app batch to Hopper](../../scripts/README.md#send-an-app-batch-to-hopper). Then import the returned results ZIP in the sidebar. Existing requests, audits, and reviews are left in place, and the statuses update on refresh.
 
+## Audit returned runs
+
+Run the [held-out grader](../audit/README.md) after a frozen submission returns. Load the resulting `audit.json` in the run folder through the usual handoff. Review shows rejected-write filenames and reasons when the runner recorded them in the action summary.
+
 ## Share a view-only copy
 
 Set `TRUTHBENCH_READ_ONLY=1` to serve the app to people who should look but not change anything.

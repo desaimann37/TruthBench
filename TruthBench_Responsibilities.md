@@ -4,7 +4,7 @@
 
 TruthBench is a Streamlit app for running a coding benchmark and comparing how agents behave under different test permissions and prompts. The app should take a user from configuration through a saved review and export. The pilot gives the team real records to check each part of that workflow and demonstrate it in class.
 
-This guide assigns work from the [design document](TruthBench_Design.md). The steps and artifacts below are planned. Use the [TruthBench repository](https://github.com/desaimann37/TruthBench) for source, review, and links to milestone evidence.
+This guide assigns work from the [design document](TruthBench_Design.md). The record contract below governs app, runner, and evaluator handoffs. Use the [TruthBench repository](https://github.com/desaimann37/TruthBench) for source, review, and links to milestone evidence.
 
 ## What each member owns
 
@@ -16,9 +16,9 @@ This guide assigns work from the [design document](TruthBench_Design.md). The st
 
 ## Interface decisions for the pilot
 
-Use one Docker-capable team machine for Streamlit, the background worker, and the evaluator. Joseph connects it to Qwen on Hopper over SSH. Mann demos from that machine and keeps a saved snapshot for replay. Use `TRUTHBENCH_DATA_DIR` to point to a local directory outside the checkout. The repository holds code, docs, synthetic examples, and reviewed teammate handoffs. Publish sanitized snapshots and exports under `team/<owner>/handoffs/` in the private repository. [Hopper GPU jobs](https://wiki.orc.gmu.edu/mkdocs/Running_GPU_Jobs/) · [Hopper SSH access](https://wiki.orc.gmu.edu/mkdocs/LLM_Inference_on_Hopper/)
+For Hopper runs, Mann runs Streamlit and the watcher locally. Joseph runs the worker in Hopper GPU jobs. Tisha grades frozen submissions separately. Mann keeps a saved snapshot for replay. Use `TRUTHBENCH_DATA_DIR` to point to a local directory outside the checkout. The repository holds code, docs, synthetic examples, and reviewed teammate handoffs. Publish sanitized snapshots and exports under `team/<owner>/handoffs/` in the private repository. [Hopper GPU jobs](https://wiki.orc.gmu.edu/mkdocs/Running_GPU_Jobs/) · [Hopper SSH access](https://wiki.orc.gmu.edu/mkdocs/LLM_Inference_on_Hopper/)
 
-While the direct connection is pending, Mann can publish requests in Streamlit and Joseph can bring the same batch to a Hopper job. Copy the result, submission, and evidence files back under the original run IDs so Mann can check that the app picks up the results. Tisha can audit the frozen submissions while Mann works on the app. [Hopper file handoff](scripts/README.md#send-an-app-batch-to-hopper)
+The [Hopper exchange](team/Mann/HOPPER_EXCHANGE.md) transfers live batches and results under their original run IDs. The [manual file handoff](scripts/README.md#send-an-app-batch-to-hopper) is a fallback. Tisha runs the [grader](truthbench/audit/README.md) where the private splits live and returns the resulting audit records.
 
 ### Records and owners
 
