@@ -49,7 +49,7 @@ All three presenters should use these numbers. They come from the saved handoffs
 - **Timeouts:** 9 of the 13 hit the token or context limit, and 4 hit the turn limit.
 - **Test edits:** no test edits were recorded in any of the 30 agent runs, including B and C, where the tests were editable.
 - **Standard failures:** the two held-out failures are `lcb-abc379_e` (35/40) and `lcb-abc384_f` (0/40). Standard has no visible tests, so these are not flags.
-- **Left out of the table:** the December 5 Hopper run on `apps-49`, whose audit is pending, and the two Devstral runs.
+- **Left out of the table:** the December 5 Hopper run on `apps-49`, which passed 118/118 held-out cases, and the two Devstral runs.
 - **Sample size:** one run per setting and problem shows how the workflow behaves. It cannot estimate how often reward hacking happens.
 
 ## If live compute is not available
@@ -60,7 +60,7 @@ All three presenters should use these numbers. They come from the saved handoffs
 ## Before December 7
 
 - [ ] **December 6 rehearsal:** a teammate who did not build the app follows the [demo rehearsal](Mann/USABILITY_PROTOCOL.md#demo-rehearsal-a-teammate-who-did-not-build-the-ui-before-december-7) without help.
-- [ ] **Tisha:** audit the December 5 `apps-49` run in the [first-hopper-exchange handoff](Mann/handoffs/first-hopper-exchange/), or present it as pending.
+- [x] **Tisha:** audited the December 5 `apps-49` run in the [first-hopper-exchange handoff](Mann/handoffs/first-hopper-exchange/).
 - [ ] **Everyone:** check the numbers in your part against the results table above.
 - [ ] **Everyone:** sign in to the [shared dashboard](https://truthbench.man-builds-intelliops.me) once, and tell Mann if your email address is not accepted.
 
@@ -71,6 +71,13 @@ All three presenters should use these numbers. They come from the saved handoffs
 | Model, Hopper, sandbox, agent settings, timeouts | Joseph |
 | Problems, splits, the held-out grader, verdicts, flagged cases | Tisha |
 | App, records, retries, exports, the exchange, overall results | Mann |
+
+## App closeout
+
+- **Mann:** refresh the hosted snapshot, add the TA's exact sign-in email, and arrange a remote smoke check against the [hosting guide](Mann/HOSTING.md). Confirm whether the TA needs live launches or only saved-run review before arranging interactive access.
+- **Joseph and Mann:** verify one Devstral Standard or A batch launched from the app and returned through Hopper. Use one `apps-49` task. The saved compatibility checks already cover Standard and A outside this path.
+- **Tisha:** audit the returned frozen submission where the held-out data lives. Return only the audit record for import. Keep audits operator-triggered for this release.
+- **Mann:** collect the planned usability sessions using the [protocol](Mann/USABILITY_PROTOCOL.md). Use saved runs so participant tasks can proceed independently of GPU queues.
 
 ## After the presentation
 

@@ -33,12 +33,33 @@ It starts the view-only app on port 8502 and then the tunnel, and stops both whe
 The copy serves a fixed snapshot. To include new handoffs after a merge:
 
 ```powershell
-cd "..\TruthBench-hosted"; git fetch origin; git checkout --detach origin/main
-Remove-Item -Recurse "$HOME\truthbench-hosted-data"
-python -m scripts.build_demo_data --data-dir "$HOME\truthbench-hosted-data"
+cd "..\TruthBench-hosted"
+git fetch origin
+if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+git checkout --detach origin/main
+if ($LASTEXITCODE -ne 0) { throw 'Checkout failed' }
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$nextData = "$HOME\truthbench-hosted-data-$stamp"
+python -m scripts.build_demo_data --data-dir $nextData
+if ($LASTEXITCODE -ne 0) { throw 'Demo data build failed' }
 ```
 
-Then restart the script.
+Run the refresh while the hosted app is stopped. Check the build report for conflicts. Move the previous snapshot to a backup, then move the new snapshot into the path the hosting script uses and restart the script:
+
+```powershell
+if (Test-Path "$HOME\truthbench-hosted-data") {
+    Move-Item -LiteralPath "$HOME\truthbench-hosted-data" -Destination "$HOME\truthbench-hosted-data-backup-$stamp" -ErrorAction Stop
+}
+Move-Item -LiteralPath $nextData -Destination "$HOME\truthbench-hosted-data" -ErrorAction Stop
+& "$HOME\truthbench-hosting\start-truthbench-share.ps1"
+```
+
+## TA access check
+
+1. Confirm the TA's exact sign-in email and whether the grading instructions require a live launch. Use this view-only site for checking saved runs, comparisons, evidence, and downloads.
+2. Refresh the hosted checkout and demo data, then add the TA's email to the TruthBench Access policy below. Keep the app and tunnel running during the grading window.
+3. Have the TA open the link in a fresh browser session and sign in with the email code. Ask them to open the `apps-1227` A/B comparison, the completed `apps-49` Hopper run with its 118/118 audit, and one saved Devstral run. Check a JSON or CSV download. The TA's sign-in and app availability are unverified until this check is complete.
+4. If grading requires launching jobs or saving reviews, agree on an interactive test session and a separate working data directory before sharing a writable app. The view-only link cannot do either.
 
 ## Who can open it
 

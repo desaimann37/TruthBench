@@ -12,6 +12,12 @@ TRUTHBENCH_DATA_DIR=../truthbench-data streamlit run truthbench/app/main.py
 
 The second command loads the saved Qwen pilot and Devstral check so the app works without a model. See the [app guide](truthbench/app/README.md) for the screens, the worker connection, and the records the app writes.
 
+## Run from another machine
+
+For live runs, the app can send Qwen or Devstral batches to the [Hopper exchange](team/Mann/HOPPER_EXCHANGE.md). A separate [audit command](truthbench/audit/README.md) grades returned submissions on the evaluator's machine. The [December 5 Hopper handoff](team/Mann/handoffs/first-hopper-exchange/) contains a completed app-launched Qwen run and its audit.
+
+For remote review, use the [hosted dashboard](https://truthbench.man-builds-intelliops.me) after Mann adds your email to Cloudflare Access. The hosted copy uses saved data and supports comparison, evidence inspection, and downloads. See the [hosting guide](team/Mann/HOSTING.md) for TA access and availability.
+
 ## Team folders
 
 - [Joseph's work log](team/Joseph/WORK_LOG.md)
@@ -23,7 +29,7 @@ The second command loads the saved Qwen pilot and Devstral check so the app work
 | Path | What goes there |
 | --- | --- |
 | [truthbench/app/](truthbench/app/) | Mann's Streamlit configuration, progress, comparison, review, and export screens |
-| [truthbench/runner/](truthbench/runner/) | Joseph's batch worker, model connection, and Inspect AI run integration |
+| [truthbench/runner/](truthbench/runner/) | Joseph's batch worker, vLLM connection, and sandbox |
 | [truthbench/audit/](truthbench/audit/) | Tisha's held-out evaluator and audit record writer |
 | [tasks/](tasks/) | Public task manifest and benchmark selection metadata |
 | [examples/](examples/) | Synthetic records for developing and checking the handoffs |

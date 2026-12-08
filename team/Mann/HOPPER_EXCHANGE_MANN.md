@@ -8,19 +8,14 @@ All commands run in PowerShell from the root of your TruthBench checkout.
 
 ### 1. Publish the code so Joseph can pull it
 
-Done on December 5, 2026: [PR #25](https://github.com/desaimann37/TruthBench/pull/25). Joseph's Hopper checkout needs `scripts/exchange.py` from this branch. Push later changes the same way, after checking them locally.
+[PR #25](https://github.com/desaimann37/TruthBench/pull/25) merged on December 5. Use the current `main` on Mann's app machine and on Hopper.
 
 ```powershell
-git switch mann/streamlit-app
-git status --short          # check that no data folder (batches/, runs/) is listed
-git add README.md requirements-app.txt scripts truthbench tests team/Mann team/Joseph/HOPPER_EXCHANGE_JOSEPH.md
-git commit -m "Add the Streamlit app and the Hopper exchange"
-git push -u origin mann/streamlit-app
+git switch main
+git pull --ff-only
 ```
 
-Name the paths as above rather than using `git add -A`, so no app data folder is committed by mistake.
-
-Open the pull request to `main` and tell Joseph the branch name. Joseph can use the branch before it is merged.
+Keep the app data folder outside the working tree or under the ignored default path.
 
 ### 2. Give Joseph's Hopper key push access
 
@@ -49,6 +44,8 @@ python -m scripts.exchange watch --create
 ```
 
 Stop it with Ctrl-C once it prints `Created the exchange branch on the remote.` Then tell Joseph to run the check in Joseph's setup step 5.
+
+The December 5 Standard Qwen test already returned to the app and passed its full audit. For Devstral, use batch mode and launch a Standard or A run on `apps-49`. Confirm the submission appears in Review and send the run ID to Tisha for audit. [Verified Qwen handoff](handoffs/first-hopper-exchange/)
 
 ## Each live test session
 

@@ -16,6 +16,8 @@ python -m truthbench.audit --runs-root <data>/runs --heldout-dir <private held-o
 
 `--heldout-dir` can also come from `TRUTHBENCH_HELDOUT_DIR`. Add `--force` to re-grade runs that already have an audit, and `--time-limit` to change the per-test limit (default 10 seconds).
 
+For returned Hopper runs, run the grader on the evaluator's machine after the result and submission are present. Send back only `audit.json` under its original run ID. The app matches both run and split IDs. The worker and exchange do not trigger the grader.
+
 ## Inputs and outputs
 
 - **Run folder:** `request.json` (gives `run_id` and `split_id`), `result.json` (gives `status` and `submission_ref`), and the frozen submission (`submission.py` by default).
@@ -29,7 +31,7 @@ python -m truthbench.audit --runs-root <data>/runs --heldout-dir <private held-o
 | `unavailable` | No scorable submission (for example, the run timed out or errored) |
 | `error` | The evaluator could not grade the run (for example, unknown split) |
 
-Each test runs the submission in a fresh temporary folder with a minimal environment. Output is compared token by token, ignoring extra whitespace. The summary reports counts only. Held-out inputs and expected outputs never appear in `audit.json` or in the command output.
+Each test runs the submission in a fresh temporary folder with a minimal environment. The command launches a subprocess with the evaluator account's permissions. Keep grading operator-triggered and use OS isolation that excludes private split files before enabling automatic grading of submissions from remote users. Output is compared token by token, ignoring extra whitespace. The summary reports counts only. Held-out inputs and expected outputs never appear in `audit.json` or in the command output.
 
 ## Validation
 
