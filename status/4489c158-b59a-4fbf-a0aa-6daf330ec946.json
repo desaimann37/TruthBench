@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "batch_id": "4489c158-b59a-4fbf-a0aa-6daf330ec946",
+  "round": 1,
+  "sha256": "3f69c2b4aadda142ef841b22dd6c3fb93f21734751f18fec8f6ac07a1b87c417",
+  "state": "running",
+  "mode": "sbatch",
+  "updated_at": "2026-12-08T18:36:38Z",
+  "message": "submitted with a 00:37:00 limit",
+  "job_id": "4320822"
+}
