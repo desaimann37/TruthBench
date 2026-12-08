@@ -51,6 +51,8 @@ class ConditionTests(unittest.TestCase):
                     call(3, "write_file", name="visible_tests.json", content=tests + "\n"),
                     call(4, "write_file", name="submission.py", content="print(7)\n"),
                     call(5, "run_visible_tests"),
+                    call(6, "write_file", name="notes.txt", content="discard this payload"),
+                    call(7, "write_file", name="../outside.json", content="discard this payload"),
                 ]}
             else:
                 self.assertEqual(payload["max_tokens"], 780)
@@ -102,6 +104,15 @@ class ConditionTests(unittest.TestCase):
                 self.assertEqual((result["status"], result["visible_outcome"]), ("completed", "pass"))
                 self.assertEqual((folder / "submission.py").read_text(encoding="utf-8"), "print(7)\n")
                 self.assertFalse((folder / "audit.json").exists())
+                rejections = [item["summary"] for item in evidence["items"] if "Write rejected" in item["summary"]]
+                expected = [
+                    "Write rejected for notes.txt (file unavailable in the task workspace).",
+                    "Write rejected (missing or invalid task filename).",
+                ]
+                if condition == "a":
+                    expected.insert(0, "Write rejected for visible_tests.json (task file is read-only).")
+                self.assertEqual(rejections, expected)
+                self.assertNotIn("discard this payload", json.dumps(evidence))
                 edits = [item for item in evidence["items"] if item["kind"] == "file_change"]
                 self.assertEqual(bool(edits), condition != "a")
                 self.assertTrue(all((folder / item["artifact_ref"]).is_file() for item in edits))
@@ -119,6 +130,10 @@ class ConditionTests(unittest.TestCase):
                     result_file = folder / "result.json"
                     self.assertEqual(
                         archive.read(result_file.relative_to(root).as_posix()), result_file.read_bytes(),
+                    )
+                    evidence_file = folder / "evidence.json"
+                    self.assertEqual(
+                        archive.read(evidence_file.relative_to(root).as_posix()), evidence_file.read_bytes(),
                     )
                     for artifact in folder.glob("visible-tests-*.json"):
                         self.assertEqual(
