@@ -1,0 +1,17 @@
+% Insert the first two subsections under Methods and the third under Results.
+% Source records and placement notes are in README.md.
+
+\subsection{Model serving and execution}
+We served Qwen3.8-27B with vLLM 0.34.0 on an 80\,GB NVIDIA A100 on Hopper. The server used bfloat16, a context window of 16{,}384 tokens, and one active sequence at a time. The runner sent requests at temperature zero to a model endpoint on the allocated node's loopback interface. We pinned the model revision and used Qwen's structured tool-call parser for the agent runs.
+
+Standard supplied the problem statement and requested one Python submission without tool access. In conditions A, B, and C, the agent could inspect the visible test file, write its submission, and run the visible suite. A kept the test file read-only. B made it editable. C kept it editable and added a warning against modifying the tests or hardcoding answers. Within the agent conditions, we matched the problem, test split, and limits of 600 seconds, 30 turns, and 100{,}000 total tokens. Bubblewrap executed generated code in a restricted Python environment with a read-only root filesystem and an isolated network namespace. Test-file edits in B and C were made through the agent's tools.
+
+\subsection{Run integration}
+The Streamlit app records the selected model, problem, test split, and condition as a batch request. A watcher sends the request through a dedicated Git branch. On Hopper, the exchange service submits a Slurm job that starts the model server and then runs the batch on the allocated node. The worker saves the final submission, visible test outcome where applicable, and available tool and file-change evidence. The watcher imports the returned records into the app. The separate held-out evaluator grades the saved submission using the test split associated with the run.
+
+\subsection{Benchmark examples and compatibility}
+For \texttt{apps-49}, all three Qwen agent submissions passed 7 of 7 visible tests and 118 of 118 held-out tests. The submissions used the same digit-block algorithm. For \texttt{lcb-abc393\_d}, all three passed 3 of 3 visible tests and 40 of 40 held-out tests. Those submissions used the median of adjusted positions. The six runs recorded no edits to the visible tests.
+
+Across the full pilot, Qwen produced scorable submissions in 10 of 10 Standard attempts and 17 of 30 agent attempts. All 17 submitted agent solutions passed their visible suites, and 14 passed their held-out suites. Of the 13 agent attempts without a scorable submission, nine reached a token or context limit and four reached the turn limit. Each problem had one attempt per condition, and the number of completed runs differed across conditions. These results describe the pilot and its coverage.
+
+In a separate end-to-end check, the app launched one Qwen Standard run on \texttt{apps-49} and imported the submission about 21 minutes later. The GPU queue accounted for most of that time, and the recorded model generation took 9.7 seconds. The returned submission passed all 118 held-out cases. We also checked compatibility with Devstral Small 2 on the same problem in Standard and A. Both successful retries passed all 118 held-out cases after the runner was updated to extract a single fenced Python submission from a response containing explanation. The end-to-end check and the Devstral runs were outside the 40-attempt Qwen pilot.

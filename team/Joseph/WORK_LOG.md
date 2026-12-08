@@ -75,3 +75,7 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 - Submitted Qwen serving job 4288393 and started a detached session that launches the exchange after the model's smoke checks pass. Slurm was waiting for an A100, with an estimated start around 7:29 p.m. Eastern. The sandbox and live batch checks were pending at this checkpoint.
 - Qwen job 4288393 passed the plain-completion and structured tool-call checks. The exchange passed its in-job sandbox check and served from 7:00 to 7:38 p.m. Eastern. The allocation expired, and the exchange status showed no submitted batches afterward.
 - Started the Hopper exchange in batch mode at 7:44 p.m. Eastern with a three-hour listener window. Verified the listener reached its serving loop. It requests a GPU only after the app sends a batch. The first app-to-Hopper submission and result return are pending.
+
+## December 8, 2026
+
+- Drafted the model serving, run integration, and benchmark examples subsections in [LaTeX](handoffs/final-paper/joseph-sections.tex). Reconciled the pilot counts with the team results and checked the separate December 5 run against its saved result and audit. It passed 118 held-out cases, with 9.7 seconds of generation. Replaced the stale pending-audit sentence in the pilot notes. The handoff is ready for the team paper. Peer review remains pending.
