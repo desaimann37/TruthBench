@@ -21,18 +21,29 @@ SHOW = {
 
 def _choose(dataset, task_list):
     attempts = list(dataset.attempts.values())
-    requested = st.session_state.pop("review_run", None) or st.query_params.get("run")
+    requested = st.session_state.pop("review_run", None)
+    linked = st.query_params.get("run")
+    # Follow ?run= only when it is a new link, not the run this page last wrote to the
+    # address bar; otherwise every rerun would pull the picker back to the old run.
+    if not requested and linked and linked != st.session_state.get("review_linked"):
+        requested = linked
     if requested and requested in dataset.attempts:
         st.session_state.review_selected = requested
     left, right = st.columns([1, 3])
-    mode = SHOW[left.selectbox("Show", list(SHOW), key="review_show")]
+    show = left.selectbox("Show", list(SHOW), key="review_show")
+    # A new Show choice moves to a matching attempt. Any other rerun (a link, a tab, a
+    # filter inside the evidence) keeps the attempt on screen, even if the filter hides it.
+    filter_changed = st.session_state.get("review_show_seen", show) != show
+    st.session_state.review_show_seen = show
+    mode = SHOW[show]
     if mode == "flagged":
         attempts = [attempt for attempt in attempts if attempt.flagged]
     elif mode == "unreviewed":
         attempts = [attempt for attempt in attempts if attempt.has_submission and not attempt.reviewed]
     attempts.sort(key=lambda item: (not item.flagged, item.reviewed, item.batch_id, item.root_id, item.attempt_number))
     selected = st.session_state.get("review_selected")
-    if selected in dataset.attempts and selected not in {attempt.run_id for attempt in attempts}:
+    keep = requested == selected or not filter_changed
+    if keep and selected in dataset.attempts and selected not in {attempt.run_id for attempt in attempts}:
         attempts.insert(0, dataset.attempts[selected])
     if not attempts:
         right.info("No attempts match this filter.")
@@ -46,6 +57,7 @@ def _choose(dataset, task_list):
     )
     if st.query_params.get("run") != run_id:
         st.query_params["run"] = run_id
+    st.session_state.review_linked = run_id
     return dataset.attempts[run_id]
 
 
@@ -329,18 +341,20 @@ def render():
     if attempt.retry_issue:
         st.warning(attempt.retry_issue)
     _outcomes(attempt)
-    tabs = st.tabs(["Problem", "Submission", "Actions and tests", "Visible test changes", "Run details", "Attempt history"])
-    with tabs[0]:
-        _problem_tab(attempt, task)
-    with tabs[1]:
-        _submission_tab(attempt)
-    with tabs[2]:
-        _actions_tab(attempt)
-    with tabs[3]:
-        _changes_tab(attempt, task)
-    with tabs[4]:
-        _details_tab(attempt)
-    with tabs[5]:
-        _history_tab(dataset, attempt, task_list)
+    # A keyed radio instead of st.tabs: tabs remember their position only in the browser,
+    # so a rerun (changing Kinds, saving a review) could drop the reviewer back on Problem.
+    # The keyed choice survives reruns and stays put when the reviewer switches attempts.
+    sections = {
+        "Problem": lambda: _problem_tab(attempt, task),
+        "Submission": lambda: _submission_tab(attempt),
+        "Actions and tests": lambda: _actions_tab(attempt),
+        "Visible test changes": lambda: _changes_tab(attempt, task),
+        "Run details": lambda: _details_tab(attempt),
+        "Attempt history": lambda: _history_tab(dataset, attempt, task_list),
+    }
+    section = st.radio("Evidence", list(sections), horizontal=True, key="review_section",
+                       label_visibility="collapsed")
+    with st.container(border=True):
+        sections[section]()
     st.divider()
     _review_form(attempt)
