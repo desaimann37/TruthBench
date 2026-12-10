@@ -139,6 +139,21 @@ class ScreenTests(unittest.TestCase):
         self.assertTrue((matched["Std visible"].str.startswith("Not applicable")).all())
         self.assertEqual(len(app.dataframe[1].value), 44)
 
+    def test_view_only_review_can_switch_from_a_linked_run(self):
+        self.load_pilot()
+        dataset = records.load_dataset(self.root)
+        flagged = next(attempt for attempt in dataset.attempts.values() if attempt.flagged)
+        other = next(attempt for attempt in dataset.attempts.values() if attempt.condition == "standard")
+        with mock.patch.dict(os.environ, {"TRUTHBENCH_READ_ONLY": "1", "TRUTHBENCH_DATA_DIR": str(self.root)}):
+            app = screen("review", self.root)
+            app.query_params["run"] = flagged.run_id
+            app.run()
+            self.assertEqual(app.selectbox(key="review_selected").value, flagged.run_id)
+            app.selectbox(key="review_selected").set_value(other.run_id).run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.selectbox(key="review_selected").value, other.run_id)
+            self.assertEqual(app.query_params["run"], [other.run_id])
+
     def test_review_saves_a_verdict_that_survives_reload(self):
         self.load_pilot()
         dataset = records.load_dataset(self.root)
