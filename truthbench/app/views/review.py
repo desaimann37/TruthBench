@@ -19,6 +19,10 @@ SHOW = {
 }
 
 
+def _sync_selected_run():
+    st.query_params["run"] = st.session_state.review_selected
+
+
 def _choose(dataset, task_list):
     attempts = list(dataset.attempts.values())
     requested = st.session_state.pop("review_run", None) or st.query_params.get("run")
@@ -43,6 +47,7 @@ def _choose(dataset, task_list):
     run_id = right.selectbox(
         "Attempt", ids, key="review_selected",
         format_func=lambda value: common.attempt_label(dataset.attempts[value], task_list),
+        on_change=_sync_selected_run,
     )
     if st.query_params.get("run") != run_id:
         st.query_params["run"] = run_id
