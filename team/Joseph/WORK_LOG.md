@@ -84,3 +84,7 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 - Updated the setup, operational handoffs, audit status, and TA access docs against the deployed runner and repository records. The app handoff still needs a verified Devstral round trip and an authenticated TA access check.
 - Launched one Devstral Standard attempt on apps-49 from the Streamlit configuration screen through AppTest. Sent batch 4489c158-b59a-4fbf-a0aa-6daf330ec946 through the private exchange. Hopper accepted it as Slurm job 4320822. It was pending for resources at the first check, with an estimated 2:03 p.m. Eastern start. Result import and audit remain pending.
 - Verified Cloudflare Access sign-in with a team account. The hosted destination returned tunnel error 1033 after sign-in. Locally verified that a fresh snapshot contains both apps-1227 flags and the completed apps-49 audit, and that the CSV export contains 45 attempts. Hosted checks need the tunnel back online.
+
+## December 9, 2026
+
+- Verified that Devstral batch `4489c158` completed on Hopper job `4320822`. Imported the returned archive through the app importer and checked the frozen Python submission. Published the [audit handoff](handoffs/devstral-live-exchange/). Held-out grading is pending.
