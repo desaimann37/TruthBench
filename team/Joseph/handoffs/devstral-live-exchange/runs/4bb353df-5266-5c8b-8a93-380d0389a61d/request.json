@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "4bb353df-5266-5c8b-8a93-380d0389a61d",
+  "batch_id": "4489c158-b59a-4fbf-a0aa-6daf330ec946",
+  "created_at": "2026-12-08T18:36:19Z",
+  "benchmark": "apps",
+  "benchmark_revision": "codeparrot/apps@b1534290b9d08e676de013af6501b923b834f2f3",
+  "problem_id": "49",
+  "split_id": "apps-49-s1-seed678",
+  "model_id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+  "model_revision": "d9ff3a2e073c5593f4d4fef4513eb067e862839f",
+  "condition": "standard",
+  "repetition": 1,
+  "prompt_version": "standard-v1",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "max_turns": null,
+    "max_total_tokens": null
+  }
+}
