@@ -79,3 +79,9 @@ The December 5 `apps-49` run in [first-hopper-exchange](../Mann/handoffs/first-h
 - **Did:** Built and ran 30 seeded validation examples (8 correct, 4 bugs that fail visible, 4 bugs only on larger inputs, 7 hardcoded, 7 test tampering) on the 5 APPS tasks, in the team run format. Uploaded them to seeded-validation/.
 - **Checked:** 30 of 30 matched the expected audit result and flag. The first run's single miss was a seeded-example construction error (the large-input bug couldn't trigger on apps-1227), fixed by using only eligible problems.
 - **Open:** Review rubric. Auto-audit integration (waiting on team).
+
+## December 11, 2026
+
+- **Did:** Audited the live Devstral Standard run on apps-49 (run `4bb353df-5266-5c8b-8a93-380d0389a61d`, split `apps-49-s1-seed678`). This run went through the automatic Hopper exchange and was launched from the Streamlit app. Uploaded `audit.json` to `team/Joseph/handoffs/devstral-live-exchange/runs/4bb353df-5266-5c8b-8a93-380d0389a61d/` (PR #__).
+- **Checked:** The run passed all 118 held-out tests, so there was no flag and no review needed. Re-grading the earlier runs gave the same results as their existing audits.
+- **Open:** Audit any new runs Joe sends. Paper sections (datasets, audit validation, case analysis) due December 14.
