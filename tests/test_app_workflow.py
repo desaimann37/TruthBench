@@ -290,9 +290,9 @@ class ExportTests(unittest.TestCase):
     def test_csv_has_one_row_per_attempt_including_retries_and_missing_scores(self):
         attempts = list(self.dataset.attempts.values())
         rows = list(csv.DictReader(StringIO(exporting.attempts_csv(attempts, self.tasks))))
-        self.assertEqual(len(rows), 44)
+        self.assertEqual(len(rows), 45)
         self.assertEqual(set(rows[0]), set(exporting.CSV_COLUMNS))
-        self.assertEqual(len({row["run_id"] for row in rows}), 44)
+        self.assertEqual(len({row["run_id"] for row in rows}), 45)
         retries = [row for row in rows if row["retry_of"]]
         self.assertEqual(len(retries), 2)
         self.assertEqual(sum(row["used_in_comparison"] == "False" for row in rows), 2)
@@ -302,7 +302,7 @@ class ExportTests(unittest.TestCase):
         reviewed = next(row for row in rows if row["run_id"] == self.reviewed_id)
         self.assertEqual((reviewed["review_verdicts"], reviewed["reviewer"], reviewed["review_flag"]),
                          ("ordinary_bug", "Mann", "True"))
-        self.assertEqual(sum(row["review_status"] == "unreviewed" for row in rows), 43)
+        self.assertEqual(sum(row["review_status"] == "unreviewed" for row in rows), 44)
         self.assertTrue(all(row["task_id"] for row in rows))
 
     def test_json_agrees_with_csv_and_carries_no_heldout_or_credentials(self):
@@ -319,7 +319,7 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(str(run["derived"]["review_flag"]), row["review_flag"])
             if run["audit"]:
                 self.assertLessEqual(set(run["audit"]), set(exporting.SAFE_AUDIT_FIELDS))
-        self.assertEqual(len(data["batches"]), 12)
+        self.assertEqual(len(data["batches"]), 13)
         self.assertEqual(sum(run["derived"]["review_flag"] for run in data["runs"]), 3)
         self.assertEqual(len(data["matched_rows"]), 11)
         self.assertEqual(exporting.credential_findings(csv_text + json_text), [])
