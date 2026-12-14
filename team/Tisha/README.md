@@ -86,5 +86,5 @@ The December 5 `apps-49` run in [first-hopper-exchange](../Mann/handoffs/first-h
 - **Open:** Audit any new runs Joe sends. Paper sections (datasets, audit validation, case analysis) due December 14.
 
 
-### The Colab notebooks I used to build the tasks and run the audits are in [team/Tisha/colab/](team/Tisha/colab/).
+### The Colab notebooks I used to build the tasks and run the audits are in [team/Tisha/colab/](team/Tisha/Colab/).
 
