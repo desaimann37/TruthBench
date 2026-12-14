@@ -147,7 +147,6 @@ Finished runs are published as reviewed handoffs under `team/<member>/handoffs/`
 <!-- Joseph: replace the line below with your own summary of what you built, ran and verified. -->
 _To be written by Joseph._ [Joseph's folder](team/Joseph/) · [Work log](team/Joseph/WORK_LOG.md)
 
-### Tisha Shah: benchmark tasks and held-out audit
 
 <!-- Tisha: replace the line below with your own summary of what you built, ran and verified. -->
 ### Tisha Shah: benchmark tasks and held-out audit
