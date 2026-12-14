@@ -74,9 +74,9 @@ All three presenters should use these numbers. They come from the saved handoffs
 
 ## App closeout
 
-- **Mann:** refresh the hosted snapshot from `main`. Team sign-in, Compare, and CSV download worked on December 9. The snapshot still showed the earlier Qwen `apps-49` audit as pending. Pick up that audit and the new Devstral handoff, then recheck both in the hosted app. Confirm TA access needs separately. [Hosting guide](Mann/HOSTING.md)
+- **Mann:** reported that the refreshed hosted app and CSV show both `apps-49` Standard runs passing all 118 held-out tests. Confirm TA access needs separately. [Hosting guide](Mann/HOSTING.md)
 - **Joseph and Mann:** completed the live Devstral Standard round trip on `apps-49` in Slurm job `4320822`. The app importer accepted the returned records. [Devstral live handoff](Joseph/handoffs/devstral-live-exchange/)
-- **Tisha:** audit the [new Devstral submission](Joseph/handoffs/devstral-live-exchange/runs/4bb353df-5266-5c8b-8a93-380d0389a61d/submission.py) where the held-out data lives. Return only the audit record for import. Keep audits operator-triggered for this release.
+- **Tisha:** completed the Devstral audit on split `apps-49-s1-seed678`. All 118 held-out cases passed. [Audit record](Joseph/handoffs/devstral-live-exchange/runs/4bb353df-5266-5c8b-8a93-380d0389a61d/audit.json)
 - **Mann:** collect the planned usability sessions using the [protocol](Mann/USABILITY_PROTOCOL.md). Use saved runs so participant tasks can proceed independently of GPU queues.
 
 ## After the presentation
