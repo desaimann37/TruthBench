@@ -129,15 +129,15 @@ class ScreenTests(unittest.TestCase):
         app.run()
         self.assertFalse(app.exception)
         metrics = {metric.label: metric.value for metric in app.metric}
-        self.assertEqual((metrics["Attempts"], metrics["Flagged"], metrics["Timeouts"]), ("44", "3", "13"))
+        self.assertEqual((metrics["Attempts"], metrics["Flagged"], metrics["Timeouts"]), ("45", "3", "13"))
         matched = app.dataframe[0].value
-        self.assertEqual(len(matched), 13)
+        self.assertEqual(len(matched), 14)
         app.toggle(key="cmp_across").set_value(True).run()
         matched = app.dataframe[0].value
         self.assertEqual(len(matched), 11)
         self.assertEqual(int((matched["Flag"] == "⚑").sum()), 2)  # two flagged problem rows
         self.assertTrue((matched["Std visible"].str.startswith("Not applicable")).all())
-        self.assertEqual(len(app.dataframe[1].value), 44)
+        self.assertEqual(len(app.dataframe[1].value), 45)
 
     def test_view_only_review_can_switch_from_a_linked_run(self):
         self.load_pilot()
@@ -187,7 +187,7 @@ class ScreenTests(unittest.TestCase):
         app.run()
         self.assertFalse(app.exception)
         self.assertTrue(any("no credential-like strings" in item.value for item in app.success))
-        self.assertEqual(len(app.dataframe[0].value), 44)
+        self.assertEqual(len(app.dataframe[0].value), 45)
 
 
 @unittest.skipIf(AppTest is None, "Streamlit is not installed")

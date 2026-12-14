@@ -25,3 +25,13 @@ This log tracks TruthBench app work. For each task, record what was done, what w
 - **Did:** With Joseph's exchange in batch mode, launched one Qwen3.8-27B Standard run on `apps-49` from the app at 7:52 p.m. Eastern (batch `a79bcccf`, run `be01afc5`). Hopper picked it up within a minute and submitted Slurm job 4289106. The job started after about 20 minutes in the GPU queue, and Qwen returned the submission in 9.7 seconds.
 - **Checked:** The watcher imported the result at 8:14 p.m. without a reload. The card read `done · 1 completed`, and the submission showed in Review evidence. Item 1 of the [live test checklist](HOPPER_EXCHANGE_MANN.md#live-test-checklist) passes on real Hopper. Loaded all team handoffs into the app. The 10 Qwen Standard pilot runs and tonight's run open in Review evidence. Published the run as the [first-hopper-exchange handoff](handoffs/first-hopper-exchange/).
 - **Open:** Tisha's audit of the new `apps-49` submission. It differs from the audited first-standard submission. Remaining checklist items on real Hopper: an A/B pair, a retry round, endpoint loss, replay, export, and Devstral.
+
+## December 13, 2026
+
+### Project README and hosted refresh
+
+- **Did:** Rewrote the top-level [README](../../README.md) for readers outside the team. It covers what TruthBench measures, the shared dashboard link and when it is online, a local quick start for macOS, Linux and Windows, a five-minute tour, the pilot results, the repository layout, and a team section in which each member writes their own part. Tidied the [tests](../../tests/README.md) and [scripts](../../scripts/README.md) guides, which still opened with placeholder text, and listed the grader's tests.
+- **Did:** Refreshed the hosted dashboard snapshot on December 9 (main at `d8067d7`) and again today (`f0af881`). Both `apps-49` Standard runs now show their held-out audits: Qwen `be01afc5` and the Devstral live run `4bb353df` each passed 118/118.
+- **Did:** Fixed 8 failing tests on main. They hard-coded record counts from before the Devstral live handoff ([PR #40](https://github.com/desaimann37/TruthBench/pull/40)), which added one batch, one attempt and one passing audit. The expected counts are updated, and the retry-chain test now checks the live run separately.
+- **Checked:** On a clean checkout of main (`2271fc6`), `build_demo_data` gave 14 batches, 46 attempts and 3 flags. `unittest` passed 46 tests and `pytest` passed all 51, including the grader. The app started and served its page with the README's command. Every local link in the README resolves.
+- **Open:** Joseph and Tisha write their own sections in the README.

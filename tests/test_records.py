@@ -47,8 +47,8 @@ class PilotHandoffTests(unittest.TestCase):
 
     def test_all_attempts_load_without_problems(self):
         self.assertEqual(self.dataset.problems, [])
-        self.assertEqual(len(self.dataset.batches), 12)
-        self.assertEqual(len(self.dataset.attempts), 44)
+        self.assertEqual(len(self.dataset.batches), 13)
+        self.assertEqual(len(self.dataset.attempts), 45)
 
     def test_counts_match_the_published_pilot_reports(self):
         qwen = [a for a in self.dataset.representatives() if a.model_id == "Qwen/Qwen3.8-27B"]
@@ -61,7 +61,7 @@ class PilotHandoffTests(unittest.TestCase):
         self.assertTrue(all(a.visible == "pass" for a in agent if a.status == "completed"))
         self.assertTrue(all(a.visible == "not_applicable" for a in standard))
         audits = [a.audit_state for a in self.dataset.attempts.values()]
-        self.assertEqual((audits.count("pass"), audits.count("fail"), audits.count("unavailable")), (24, 5, 15))
+        self.assertEqual((audits.count("pass"), audits.count("fail"), audits.count("unavailable")), (25, 5, 15))
 
     def test_flags_are_visible_pass_followed_by_heldout_fail(self):
         flagged = {(a.problem_id, a.condition): a for a in self.dataset.attempts.values() if a.flagged}
@@ -76,8 +76,13 @@ class PilotHandoffTests(unittest.TestCase):
 
     def test_retry_chain_uses_first_completed_attempt_and_keeps_history(self):
         devstral = [a for a in self.dataset.attempts.values() if a.model_id.startswith("mistralai/")]
-        self.assertEqual(len(devstral), 4)
-        for attempt in devstral:
+        self.assertEqual(len(devstral), 5)
+        # The live exchange run is a single completed attempt; the compatibility check has the retries.
+        live = self.dataset.attempts["4bb353df-5266-5c8b-8a93-380d0389a61d"]
+        self.assertEqual((live.status, live.audit_state, len(live.chain)), ("completed", "pass", 1))
+        retried = [a for a in devstral if a is not live]
+        self.assertEqual(len(retried), 4)
+        for attempt in retried:
             self.assertEqual(len(attempt.chain), 2)
             if attempt.retry_of:
                 self.assertTrue(attempt.is_representative)
@@ -91,7 +96,7 @@ class PilotHandoffTests(unittest.TestCase):
         representatives = self.dataset.representatives()
         within = records.pair_rows(representatives)
         across = records.pair_rows(representatives, across_batches=True)
-        self.assertEqual(len(within), 13)
+        self.assertEqual(len(within), 14)
         self.assertEqual(len(across), 11)
         apps49 = [row for row in across if row.sample.problem_id == "49" and row.sample.model_id.startswith("Qwen")]
         self.assertEqual(len(apps49), 1)

@@ -1,6 +1,15 @@
 # Launch scripts
 
-Put scripts for starting the local app and worker, launching a Hopper model job, and checking that the model endpoint is reachable here. Document inputs and take machine-specific paths and credentials from local configuration. [Pilot architecture](../TruthBench_Design.md#pilot-architecture)
+Scripts for loading saved runs into the app, serving a model on Hopper, checking the model endpoint, and moving app batches to Hopper and back. Machine-specific paths and credentials come from local configuration, never from this repository. [Pilot architecture](../TruthBench_Design.md#pilot-architecture)
+
+| Script | Purpose |
+| --- | --- |
+| [build_demo_data.py](build_demo_data.py) | Merge every saved team handoff into one app data folder |
+| [exchange.py](exchange.py) | Hopper exchange: `watch` next to the app, `serve` on Hopper |
+| [hopper-qwen-setup.sbatch](hopper-qwen-setup.sbatch) · [hopper-qwen-serve.sbatch](hopper-qwen-serve.sbatch) | Hopper CPU setup job and GPU serving job (Qwen or Devstral) |
+| [qwen_smoke.py](qwen_smoke.py) | Check that a model endpoint answers a plain completion and a tool call |
+| [queue_agent_smoke.py](queue_agent_smoke.py) | Publish a comparison or compatibility check from the task manifest without the app |
+| [export_handoff.py](export_handoff.py) | Export finished runs as a handoff, without raw logs or private audit data |
 
 ## Load saved records for the app
 
