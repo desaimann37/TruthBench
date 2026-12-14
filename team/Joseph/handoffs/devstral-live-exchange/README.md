@@ -5,6 +5,6 @@ On December 8, Streamlit launched one Devstral Small 2 Standard run for `apps-49
 - Batch `4489c158-b59a-4fbf-a0aa-6daf330ec946`
 - Run `4bb353df-5266-5c8b-8a93-380d0389a61d`
 - Split `apps-49-s1-seed678`
-- Held-out audit pending
+- [Held-out audit](runs/4bb353df-5266-5c8b-8a93-380d0389a61d/audit.json) passed all 118 cases
 
-Grade the frozen [submission](runs/4bb353df-5266-5c8b-8a93-380d0389a61d/submission.py) through the [held-out grader](../../../../truthbench/audit/README.md). Place the audit beside the result under the same run and split IDs. This run is separate from the Qwen pilot and the earlier Devstral compatibility checks.
+Tisha graded the frozen [submission](runs/4bb353df-5266-5c8b-8a93-380d0389a61d/submission.py) on the recorded split. Mann reported that the refreshed hosted app and CSV show the passing audit. This run is separate from the Qwen pilot and the earlier Devstral compatibility checks.

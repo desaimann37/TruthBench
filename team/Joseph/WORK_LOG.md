@@ -90,3 +90,7 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 - Verified that Devstral batch `4489c158` completed on Hopper job `4320822`. Imported the returned archive through the app importer and checked the frozen Python submission. Published the [audit handoff](handoffs/devstral-live-exchange/). Held-out grading is pending.
 - Verified remote team sign-in, comparison loading, and the 45-row CSV download. Matched the unresolved hosted Qwen audit to the completed record on main and updated the team closeout checklist. The new Devstral audit was absent when checked.
 - Reproduced the hosted Review selection reset in view-only mode. Fixed the selector to update the run link before rerendering. The new regression and both existing Review UI checks passed locally. Hosted verification requires the updated app revision.
+
+## December 13, 2026
+
+- Verified both live Standard audit records on `main`. Qwen `be01afc5` and Devstral `4bb353df` each passed all 118 cases on `apps-49-s1-seed678`. Updated the closeout and operator docs after Mann reported that both audits show as passing in the hosted app and CSV.

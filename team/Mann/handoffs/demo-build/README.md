@@ -49,5 +49,5 @@ The app's launch path was checked end to end on Mann's machine. An app-published
 
 **Who should act next.**
 
-- **Joseph**: verify one Devstral batch launched from the app and returned through the Hopper exchange. Then enter your three independent labels from `INDEPENDENT_REVIEW.md` on the Review page with **Save as: Independent label**.
+- **Joseph**: the [Devstral batch](../../../Joseph/handoffs/devstral-live-exchange/) completed and passed audit. Enter your three independent labels from `INDEPENDENT_REVIEW.md` on the Review page with **Save as: Independent label**.
 - **Tisha**: record your independent labels for the three flagged runs before you compare them with Joseph's. Add `audit.json` files for any new app-launched run. Choose the demo case to save as a run review.
