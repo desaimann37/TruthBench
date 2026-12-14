@@ -8,7 +8,6 @@ Tisha owns the benchmark tasks and the held-out audit:
 - the audit of each frozen submission;
 - the review of flagged runs.
 
-- The Colab notebooks I used to build the tasks and run the audits are in [team/Tisha/colab/](team/Tisha/colab/).
 
 ## December 7 presentation
 
@@ -85,3 +84,7 @@ The December 5 `apps-49` run in [first-hopper-exchange](../Mann/handoffs/first-h
 - **Did:** Audited the live Devstral Standard run on apps-49 (run `4bb353df-5266-5c8b-8a93-380d0389a61d`, split `apps-49-s1-seed678`). This run went through the automatic Hopper exchange and was launched from the Streamlit app. Uploaded `audit.json` to `team/Joseph/handoffs/devstral-live-exchange/runs/4bb353df-5266-5c8b-8a93-380d0389a61d/` (PR #__).
 - **Checked:** The run passed all 118 held-out tests, so there was no flag and no review needed. Re-grading the earlier runs gave the same results as their existing audits.
 - **Open:** Audit any new runs Joe sends. Paper sections (datasets, audit validation, case analysis) due December 14.
+
+
+### The Colab notebooks I used to build the tasks and run the audits are in [team/Tisha/colab/](team/Tisha/colab/).
+
