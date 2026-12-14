@@ -8,20 +8,7 @@ Tisha owns the benchmark tasks and the held-out audit:
 - the audit of each frozen submission;
 - the review of flagged runs.
 
-# Colab notebooks
-
-The notebooks I used to build the tasks and run the audits. Outputs are cleared, and no held-out tests are stored here.
-
-| Notebook | What it does |
-| --- | --- |
-| `find_problems_colab.ipynb` | Filters APPS and LiveCodeBench for candidate problems (stdin/stdout, enough tests to split). |
-| `make_task_bundles_colab.ipynb` | Builds the ten task bundles and the visible/held-out splits (seed 678). The held-out tests are saved privately, not in the repository. |
-| `audit_colab.ipynb` | Grades frozen submissions on the held-out tests and writes `audit.json`. Same rules as `truthbench/audit/`. |
-| `seeded_examples_colab.ipynb` | Builds the 30 seeded validation runs and checks the audit and flag on them (30/30). |
-
-The repo command `python -m truthbench.audit` replaces the audit notebook for future runs.
-
-For the paper, Tisha writes the datasets, audit validation and case analysis.
+- The Colab notebooks I used to build the tasks and run the audits are in [team/Tisha/colab/](team/Tisha/colab/).
 
 ## December 7 presentation
 
