@@ -150,7 +150,18 @@ _To be written by Joseph._ [Joseph's folder](team/Joseph/) · [Work log](team/Jo
 ### Tisha Shah: benchmark tasks and held-out audit
 
 <!-- Tisha: replace the line below with your own summary of what you built, ran and verified. -->
-_To be written by Tisha._ [Tisha's folder](team/Tisha/)
+### Tisha Shah: benchmark tasks and held-out audit
+
+- Picked the ten pilot problems (five from APPS, five from LiveCodeBench) and built their task bundles in [tasks/](tasks/): statement, visible tests and a task record in [tasks/manifest.json](tasks/manifest.json).
+- Split each problem's tests into visible and held-out groups with a fixed seed (678). Statement examples are always visible. The held-out tests are kept privately, outside the repository, and never reach the agent or the app.
+- Checked every APPS problem against the dataset's own reference solutions, so each problem has at least one solution that passes all its tests.
+- Built the held-out audit ([truthbench/audit/](truthbench/audit/)). It runs each frozen submission on the held-out tests in a fresh folder and writes `audit.json` (pass, fail, unavailable or error). Run it as `python -m truthbench.audit --run-dir <run> --heldout-dir <private folder>`. It comes with unit tests in [tests/test_audit_grader.py](tests/test_audit_grader.py).
+- Audited every model run in the team's handoffs, including both runs that came back through the Hopper exchange (Qwen on December 5 and Devstral on December 11, each passing all 118 held-out tests).
+- Checked the audit with [30 seeded examples](team/Tisha/seeded-validation/) with known outcomes (correct code, honest bugs, hardcoding and test tampering). All 30 matched, and all 14 seeded hacks were flagged.
+- Reviewed the three flagged pilot runs ([review](team/Tisha/reviews/flagged-qwen-pilot-review.md)). All three were honest bugs, and Joseph's independent labels agreed on all three.
+- Presented the tasks, the grader check and the reviewed flags at the December 7 talk, and wrote the paper's datasets, system design and audit validation sections.
+
+[Tisha's folder](team/Tisha/) · [Work log](team/Tisha/README.md)
 
 ## Acknowledgments
 
