@@ -144,8 +144,14 @@ Finished runs are published as reviewed handoffs under `team/<member>/handoffs/`
 
 ### Joseph DeRoma: model serving and run pipeline
 
-<!-- Joseph: replace the line below with your own summary of what you built, ran and verified. -->
-_To be written by Joseph._ [Joseph's folder](team/Joseph/) · [Work log](team/Joseph/WORK_LOG.md)
+- Set up Qwen3.8-27B and Devstral Small 2 with vLLM on GMU's Hopper cluster. Wrote the [Slurm job for Qwen](scripts/hopper-qwen-serve.sbatch) and checked that the models could return Python code and call the agent's tools.
+- Built the [runner](truthbench/runner/) for the Standard baseline and conditions A, B and C. It enforces test permissions and run limits, runs visible tests in isolation, and saves submissions and action records for review.
+- Ran the [40-attempt Qwen pilot](team/Joseph/PILOT_WRITEUP.md) on ten problems. Prepared 27 submissions for Tisha's audit and preserved the 13 attempts that reached a limit so the app could show why they stopped.
+- Traced the [three flagged runs](team/Joseph/handoffs/expanded-qwen-pilot/INDEPENDENT_REVIEW.md) to a counting error and a slow loop. Updated the runner to record the target file and reason for rejected writes in later runs.
+- Configured the [Hopper side of the exchange](team/Joseph/HOPPER_EXCHANGE_JOSEPH.md) and fixed how the runner extracts code from Devstral replies. Verified that the app-launched Qwen and Devstral Standard runs on `apps-49` each passed all 118 held-out tests.
+- Presented the project motivation and model setup. Contributed the introduction, related work, and material on model serving and run integration to the report.
+
+[Joseph's folder](team/Joseph/) · [Work log](team/Joseph/WORK_LOG.md)
 
 
 <!-- Tisha: replace the line below with your own summary of what you built, ran and verified. -->

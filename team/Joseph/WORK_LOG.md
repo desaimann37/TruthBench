@@ -94,3 +94,8 @@ This log tracks TruthBench work done on Joseph's behalf. For each task, record t
 ## December 13, 2026
 
 - Verified both live Standard audit records on `main`. Qwen `be01afc5` and Devstral `4bb353df` each passed all 118 cases on `apps-49-s1-seed678`. Updated the closeout and operator docs after Mann reported that both audits show as passing in the hosted app and CSV.
+
+## December 14, 2026
+
+- Filled in Joseph's contribution section in the main README. Checked the report against the pilot records and drafted the abstract and contribution text. The 40 attempts include the original eight and the 32-run expansion. Across all four settings, 22 passed the held-out audit, five failed and 13 had no submission. The two separate app launches (`be01afc5` and `4bb353df`) are excluded.
+- Flagged the audit count, claims about rejected writes, runner attribution, AI assistance and remaining template fields for the report authors. The report source and team members' README sections were left unchanged.
