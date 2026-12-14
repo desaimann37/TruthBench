@@ -22,7 +22,7 @@ A first release needs the Qwen endpoint, both benchmark adapters, the four run s
 | Model | Role |
 | --- | --- |
 | **Qwen3.8-27B** | Primary model for the pilot and app demo. Use this endpoint to exercise Standard benchmark and all three agent settings. [Model card](https://huggingface.co/Qwen/Qwen3.8-27B) · [vLLM tool-calling setup](https://recipes.vllm.ai/Qwen/Qwen3.8-27B) |
-| **Mistral Devstral Small 2 (24B)** | Second model for checking that the same workflow works with a coding specialist from another model family. Available in the selector. Standard and A passed the held-out audit on `apps-49` in a [compatibility check](team/Joseph/handoffs/devstral-compatibility/). A live Devstral launch through the app exchange still needs verification. [Model card](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) |
+| **Mistral Devstral Small 2 (24B)** | Second model for checking that the same workflow works with a coding specialist from another model family. Available in the selector. Standard and A passed the held-out audit on `apps-49` in a [compatibility check](team/Joseph/handoffs/devstral-compatibility/). A separate [live Standard launch](team/Joseph/handoffs/devstral-live-exchange/) returned through the app exchange and passed all 118 held-out cases. [Model card](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) |
 
 ## Run settings
 
@@ -114,6 +114,6 @@ Use the run-record format in the responsibilities guide so the runner, audit, an
 
 ## Status and follow-up
 
-The 40-attempt Qwen pilot, its audits, the Devstral compatibility check, and the separate Qwen app-to-Hopper run are recorded. The [app closeout checklist](team/README.md#app-closeout) tracks the Devstral round trip, TA access, and usability sessions. ImpossibleBench, TRACE, attempt-limit comparisons, and reasoning-based monitoring are follow-up ideas.
+The 40-attempt Qwen pilot, its audits, the Devstral compatibility check, and the separate Qwen and Devstral app-to-Hopper runs are recorded. The [app closeout checklist](team/README.md#app-closeout) tracks TA access and usability sessions. ImpossibleBench, TRACE, attempt-limit comparisons, and reasoning-based monitoring are follow-up ideas.
 
 [TruthBench team responsibilities and handoffs](TruthBench_Responsibilities.md)
