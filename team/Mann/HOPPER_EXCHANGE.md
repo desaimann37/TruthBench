@@ -47,7 +47,7 @@ These never go through the branch:
 - Held-out tests.
 - Raw model logs: `round-N.log` and `slurm-*.out` stay on Hopper.
 
-The exchange publishes finished run records. The December 5 Qwen Standard run returned automatically and later passed 118/118 held-out cases. Devstral support is implemented, with a live app round trip still to verify. [Verified run](handoffs/first-hopper-exchange/)
+The exchange publishes finished run records. The Qwen and Devstral Standard runs returned through the exchange and each passed all 118 held-out cases. [Qwen handoff](handoffs/first-hopper-exchange/) · [Devstral handoff](../Joseph/handoffs/devstral-live-exchange/)
 
 ## Who changes what
 
